@@ -15,6 +15,9 @@ namespace ShapeLibrary
 
         public Colour(int red, int green, int blue)
         {
+            if (red < 0 || red > 255) throw new ArgumentException("red value should be between 0 and 255");
+            if (green < 0 || green > 255) throw new ArgumentException("green value should be between 0 and 255");
+            if (blue < 0 || blue > 255) throw new ArgumentException("blue value should be between 0 and 255");
             Red = red;
             Green = green;
             Blue = blue;
@@ -58,12 +61,26 @@ namespace ShapeLibrary
 
         public static bool operator ==(Colour a, Colour b)
         {
-            return a.Red == b.Red && a.Green == a.Green && a.Blue == a.Blue;
+            return a.Red == b.Red && a.Green == b.Green && a.Blue == b.Blue;
         }
 
         public static bool operator !=(Colour a, Colour b)
         {
-            return a.Red != b.Red || a.Green != a.Green || a.Blue != a.Blue;
+            return a.Red != b.Red || a.Green != b.Green || a.Blue != b.Blue;
+        }
+        public override bool Equals(object? obj)
+        {
+            if (obj is Colour other)
+            {
+                return Red == other.Red &&
+                       Green == other.Green &&
+                       Blue == other.Blue;
+            }
+            return false;
+        }
+        public override int GetHashCode()
+        {
+            return HashCode.Combine(Red, Green, Blue);
         }
 
         public override string ToString()
