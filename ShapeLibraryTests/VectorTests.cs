@@ -48,6 +48,15 @@ namespace ShapeLibrary.Tests
             float expected = 1;
             Assert.AreEqual(expected, Vector.Magnitude(Vector.Normalize(vector)));
         }
+        [TestMethod()]
+        public void NormalizeTestZeroVector()
+        {
+            Assert.ThrowsException<ArgumentException>(() =>
+            {
+                Vector zeroVector = new Vector(0, 0);
+                Vector.Normalize(zeroVector);
+            });
+        }
 
         [TestMethod()]
         public void AdditionTest()

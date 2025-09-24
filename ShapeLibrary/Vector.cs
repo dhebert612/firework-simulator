@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
+using System.Runtime.Intrinsics;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -27,6 +28,9 @@ namespace ShapeLibrary
 
         public static Vector Normalize(Vector v)
         {
+            if (v.X == 0 && v.Y ==0 ){
+                throw new ArgumentException("Invalid Vector, cannot be a zero vector");
+            }
             return new Vector(v / Vector.Magnitude(v));
         }
         
