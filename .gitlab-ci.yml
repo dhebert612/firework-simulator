@@ -1,0 +1,39 @@
+stages:
+  - build
+  - test
+
+default:
+  image: mcr.microsoft.com/dotnet/sdk:8.0
+
+# Debug build (build stage)
+build_debug:
+  stage: build
+  script:
+    - dotnet build FireworksSimulator.sln -c Debug
+
+# Release build + publish framework-dependent (no-self-contained) to ./artifacts (build stage)
+build_release:
+  stage: build
+  script:
+    - dotnet build FireworksSimulator.sln -c Release
+    - dotnet publish FireworksSimulator/FireworksSimulator.csproj -c Release -r win-x64 --self-contained false -o artifacts
+  artifacts:
+    paths:
+      - artifacts/
+
+# Unit tests + JUnit report (test stage)
+tests:
+  stage: test
+  script:
+    - mkdir -p test-results
+    - dotnet test FireworksSimulator.sln -c Debug --logger "trx;LogFileName=test.trx" --results-directory test-results
+    - dotnet tool install -g trx2junit
+    - export PATH="$PATH:/root/.dotnet/tools"
+    - trx2junit test-results/*.trx --output test-results
+  artifacts:
+    when: always
+    paths:
+      - test-results/
+    reports:
+      junit: test-results/*.xml
+
