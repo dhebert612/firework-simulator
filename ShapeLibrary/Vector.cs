@@ -49,5 +49,10 @@ namespace ShapeLibrary
         {
             return new Vector(v1.X * (1 / divider), v1.Y * (1/divider));
         }
+
+        public override string ToString()
+        {
+            return $"X: {X}, Y: {Y}";
+        }
     }
 }
