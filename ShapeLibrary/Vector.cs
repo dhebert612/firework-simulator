@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace ShapeLibrary
 {
-    public class Vector
+    public struct Vector
     {
         public float X { get; }
         public float Y { get; }
@@ -25,9 +25,9 @@ namespace ShapeLibrary
             return MathF.Sqrt((MathF.Pow(v.X, 2) + MathF.Pow(v.Y, 2)));
         }
 
-        public static float Normalize(Vector v)
+        public static Vector Normalize(Vector v)
         {
-
+            return new Vector(v / Vector.Magnitude(v));
         }
         
         public static Vector operator +(Vector v1, Vector v2)
