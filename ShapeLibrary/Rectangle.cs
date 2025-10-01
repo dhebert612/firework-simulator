@@ -35,7 +35,7 @@ namespace ShapeLibrary
         }
         public Rectangle(float x, float y, float width, float height, Colour colour)
         {
-            if(x <= 0 || y <= 0)
+            if(x < 0 || y < 0)
             {
                 throw new ArgumentException("X and Y must be above 0");
             }
