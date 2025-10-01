@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace ShapeLibrary
 {
-    internal class Rectanlge : IRectangle
+    public class Rectangle : IRectangle
     {
         public float X { get; }
         public float Y { get; }
@@ -33,8 +33,16 @@ namespace ShapeLibrary
                 return _vertices;
             }
         }
-        public Rectanlge(float x, float y, float width, float height, Colour colour)
+        public Rectangle(float x, float y, float width, float height, Colour colour)
         {
+            if(x <= 0 || y <= 0)
+            {
+                throw new ArgumentException("X and Y must be above 0");
+            }
+            if(width <= 0 || height <= 0)
+            {
+                throw new ArgumentException("Width and Height must be above 0");
+            }
             X = x;
             Y = y;
             Width = width;
