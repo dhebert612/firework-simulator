@@ -1,0 +1,53 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Linq;
+using System.Numerics;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ShapeLibrary
+{
+    public class Rectangle : IRectangle
+    {
+        public float X { get; }
+        public float Y { get; }
+        public float Width { get; }
+        public float Height { get; }
+        public Colour Colour { get; }
+        private List<Vector>? _vertices;
+        public List<Vector> Vertices
+        {
+            get
+            {
+                if (_vertices == null)
+                {
+                    _vertices = new List<Vector>(4)
+                    {
+                        new Vector(X, Y),
+                        new Vector(X + Width, Y),
+                        new Vector(X + Width, Y + Height),
+                        new Vector(X, Y + Height)
+                    };
+                }
+                return _vertices;
+            }
+        }
+        public Rectangle(float x, float y, float width, float height, Colour colour)
+        {
+            if(x < 0 || y < 0)
+            {
+                throw new ArgumentException("X and Y must be above 0");
+            }
+            if(width <= 0 || height <= 0)
+            {
+                throw new ArgumentException("Width and Height must be above 0");
+            }
+            X = x;
+            Y = y;
+            Width = width;
+            Height = height;
+            Colour = colour;
+        }
+    }
+}
