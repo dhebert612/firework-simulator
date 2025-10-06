@@ -1,4 +1,4 @@
-﻿namespace ShapeLibrary.Graphics
+﻿namespace ShapeLibrary
 {
     public interface ICircle : IShape
     {
