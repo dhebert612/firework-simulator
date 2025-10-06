@@ -3,12 +3,13 @@ using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
-
+[assembly: InternalsVisibleTo("ShapeLibraryTests")]
 namespace ShapeLibrary
 {
-    public class Circle : ICircle
+    internal class Circle : ICircle
     {
         private const float _pointsOnCircle = 50;
         public float Radius { get; }
@@ -35,7 +36,7 @@ namespace ShapeLibrary
             }
         }
 
-        internal Circle(float x, float y, float radius, Colour colour)
+        public Circle(float x, float y, float radius, Colour colour)
         {
             if (x < 0 || y < 0)
             {
