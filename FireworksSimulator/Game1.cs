@@ -19,6 +19,7 @@ public class Game1 : Game
     private Screen _screen;
     private SpritesRenderer _spritesRenderer;
     private List<ICircle> _circles;
+    private List<IRectangle> _rectangles;
 
     public Game1()
     {
@@ -32,6 +33,7 @@ public class Game1 : Game
     {
         // TODO: Add your initialization logic here
         _circles = new List<ICircle>();
+        _rectangles = new List<IRectangle>();
         _keyboard = CustomKeyboard.Instance;
         _mouse = CustomMouse.Instance;
         base.Initialize();
@@ -70,6 +72,13 @@ public class Game1 : Game
                 _circles.Add(ShapesFactory.CreateCircle((float)x, (float)y, 20, new Colour(255, 255, 0)));
             }
         }
+        if (_mouse.IsRightButtonClicked())
+        {
+            if (x.HasValue && y.HasValue)
+            {
+                _rectangles.Add(ShapesFactory.CreateRectangle((float)x, (float)y, 20, 20, new Colour(255, 255, 0)));
+            }
+        }
         _keyboard.Update();
         _mouse.Update();
         base.Update(gameTime);
@@ -83,6 +92,10 @@ public class Game1 : Game
         foreach (ICircle circle in _circles)
         {
             _renderer.DrawShape(circle, 2);
+        }
+        foreach(IRectangle rectangle in _rectangles)
+        {
+            _renderer.DrawShape(rectangle, 2);
         }
         _renderer.End();
 

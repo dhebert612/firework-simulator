@@ -16,7 +16,7 @@ namespace ShapeLibrary
         }
         static public IRectangle CreateRectangle(float x, float y, float width, float height, Colour colour)
         {
-            return CreateRectangle(x, y, width, height, colour);
+            return new Rectangle(x, y, width, height, colour);
         }
     }
 }
