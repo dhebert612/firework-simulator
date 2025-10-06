@@ -79,6 +79,11 @@ public class Game1 : Game
                 _rectangles.Add(ShapesFactory.CreateRectangle((float)x, (float)y, 20, 20, new Colour(255, 255, 0)));
             }
         }
+        if (_mouse.IsMiddleButtonClicked())
+        {
+            _rectangles.Clear();
+            _circles.Clear();
+        }
         _keyboard.Update();
         _mouse.Update();
         base.Update(gameTime);
