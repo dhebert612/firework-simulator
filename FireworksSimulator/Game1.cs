@@ -1,4 +1,5 @@
-﻿using Microsoft.Xna.Framework;
+﻿using DrawingLibrary.Input;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 
@@ -8,6 +9,8 @@ public class Game1 : Game
 {
     private GraphicsDeviceManager _graphics;
     private SpriteBatch _spriteBatch;
+    private CustomKeyboard _keyboard;
+    private CustomMouse _mouse;
 
     public Game1()
     {
@@ -19,7 +22,8 @@ public class Game1 : Game
     protected override void Initialize()
     {
         // TODO: Add your initialization logic here
-
+        _keyboard = CustomKeyboard.Instance;
+        _mouse = CustomMouse.Instance;
         base.Initialize();
     }
 

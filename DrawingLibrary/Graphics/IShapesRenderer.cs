@@ -1,5 +1,4 @@
 ﻿using Microsoft.Xna.Framework.Graphics;
-using ShapeLib;
 using ShapeLibrary;
 using System;
 using System.Collections.Generic;
@@ -7,7 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace DrawingLib.Graphics
+namespace DrawingLibrary.Graphics
 {
     public interface IShapesRenderer : IDisposable
     {

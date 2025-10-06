@@ -3,9 +3,10 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
 using System.Numerics;
+using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
-
+[assembly: InternalsVisibleTo("ShapeLibraryTests")]
 namespace ShapeLibrary
 {
     public class Rectangle : IRectangle
@@ -33,7 +34,7 @@ namespace ShapeLibrary
                 return _vertices;
             }
         }
-        public Rectangle(float x, float y, float width, float height, Colour colour)
+        internal Rectangle(float x, float y, float width, float height, Colour colour)
         {
             if(x < 0 || y < 0)
             {

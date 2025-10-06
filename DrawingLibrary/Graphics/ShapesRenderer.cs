@@ -1,11 +1,10 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using ShapeLib;
 using ShapeLibrary;
 using System;
 
 
-namespace DrawingLib.Graphics
+namespace DrawingLibrary.Graphics
 {
     public sealed class ShapesRenderer : IShapesRenderer
     {
