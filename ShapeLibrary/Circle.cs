@@ -11,7 +11,7 @@ namespace DrawingLibrary.Graphics
 {
     public class Circle : ICircle
     {
-        private const float _pointsOnCircle = 20;
+        private const float _pointsOnCircle = 50;
         public float Radius { get; }
         public Colour Colour { get; }
         public Vector Center { get; }
@@ -29,7 +29,7 @@ namespace DrawingLibrary.Graphics
                         float x = (float)(Center.X + (Radius * Math.Cos(q * i)));
                         float y = (float)(Center.Y + (Radius * Math.Sin(q * i)));
                         Vector point = new Vector(x, y);
-                        _vertices[i] = point;
+                        _vertices.Add(point);
                     }
                 }
                 return _vertices;

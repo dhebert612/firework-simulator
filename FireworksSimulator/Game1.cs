@@ -67,24 +67,24 @@ public class Game1 : Game
         {
             if (x.HasValue && y.HasValue)
             {
-                _circles.Add(ShapesFactory.CreateCircle((float)x, (float)y, 20,new Colour(20,20,20)));
+                _circles.Add(ShapesFactory.CreateCircle((float)x, (float)y, 20, new Colour(255, 255, 0)));
             }
         }
-
-
+        _keyboard.Update();
+        _mouse.Update();
         base.Update(gameTime);
     }
 
     protected override void Draw(GameTime gameTime)
     {
-        GraphicsDevice.Clear(Color.CornflowerBlue);
         _screen.Set();
+        GraphicsDevice.Clear(Color.CornflowerBlue);
+        _renderer.Begin();
         foreach (ICircle circle in _circles)
         {
-            _renderer.Begin();
-            _renderer.DrawShape(circle);
-            _renderer.End();
+            _renderer.DrawShape(circle, 2);
         }
+        _renderer.End();
 
         _screen.UnSet();
         _screen.Present(_spritesRenderer, textureFiltering: true);
