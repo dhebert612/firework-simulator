@@ -1,12 +1,38 @@
-﻿using System;
+﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
+using ShapeLibrary;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ShapeLibraryTests
+namespace ShapeLibrary.Tests
 {
-    internal class CircleTests
+    [TestClass()]
+    public class CircleTests
     {
+        [TestMethod]
+        public void Circle_Constructor_Test()
+        {
+            // Arrange
+            float x = 10f, y = 20f, radius = 5f;
+            var colour = new Colour(1, 2, 3);
+
+            // Act
+            var circle = new Circle(x, y, radius, colour);
+
+            // Assert: basic state
+            Assert.AreEqual(radius, circle.Radius);
+            Assert.AreEqual(colour, circle.Colour);
+            Assert.AreEqual(new Vector(x, y), circle.Center);
+
+            // Assert: vertices basic shape
+            var vertices = circle.Vertices;
+            Assert.AreEqual(50, vertices.Count, "Expected 50 discrete points for the circle polygon.");
+
+            // First vertex should be at angle 0
+            Assert.AreEqual(x + radius, vertices[0].X, "First vertex X mismatch.");
+            Assert.AreEqual(y, vertices[0].Y, "First vertex Y mismatch.");
+        }
     }
 }

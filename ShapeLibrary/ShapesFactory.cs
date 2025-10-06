@@ -1,5 +1,4 @@
-﻿using DrawingLibrary.Graphics;
-using ShapeLibrary.Graphics;
+﻿using ShapeLibrary;
 using System;
 using System.Collections.Generic;
 using System.Linq;
