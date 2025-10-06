@@ -46,5 +46,19 @@ namespace ShapeLibrary.Tests
             // Same reference indicates caching
             Assert.AreSame(v1, v2);
         }
+
+        [TestMethod]
+        public void X_Must_Be_Positive()
+        {
+            Assert.ThrowsException<ArgumentException>(() =>
+                new Circle(-1f, 0f, 5f, new Colour(0, 0, 0)));
+        }
+
+        [TestMethod]
+        public void Y_Must_Be_Positive()
+        {
+            Assert.ThrowsException<ArgumentException>(() =>
+                new Circle(0f, -1f, 5f, new Colour(0, 0, 0)));
+        }
     }
 }
