@@ -34,5 +34,17 @@ namespace ShapeLibrary.Tests
             Assert.AreEqual(x + radius, vertices[0].X, "First vertex X mismatch.");
             Assert.AreEqual(y, vertices[0].Y, "First vertex Y mismatch.");
         }
+
+        [TestMethod]
+        public void Vertices_Are_Cached_Lazily()
+        {
+            var c = new Circle(0f, 0f, 3f, new Colour(9, 9, 9));
+
+            var v1 = c.Vertices;
+            var v2 = c.Vertices;
+
+            // Same reference indicates caching
+            Assert.AreSame(v1, v2);
+        }
     }
 }
