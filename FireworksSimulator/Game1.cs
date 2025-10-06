@@ -1,27 +1,37 @@
-﻿using DrawingLibrary.Input;
+﻿using DrawingLibrary.Graphics;
+using DrawingLibrary.Input;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
+using ShapeLibrary;
+using ShapeLibrary.Graphics;
+using System.Collections.Generic;
 
 namespace FireworksSimulator;
 
 public class Game1 : Game
 {
     private GraphicsDeviceManager _graphics;
-    private SpriteBatch _spriteBatch;
+    private ShapesRenderer _renderer;
     private CustomKeyboard _keyboard;
     private CustomMouse _mouse;
+    private RenderTarget2D _renderTarget;
+    private Screen _screen;
+    private SpritesRenderer _spritesRenderer;
+    private List<ICircle> _circles;
 
     public Game1()
     {
         _graphics = new GraphicsDeviceManager(this);
         Content.RootDirectory = "Content";
         IsMouseVisible = true;
+        Window.AllowUserResizing = true;
     }
 
     protected override void Initialize()
     {
         // TODO: Add your initialization logic here
+        _circles = new List<ICircle>();
         _keyboard = CustomKeyboard.Instance;
         _mouse = CustomMouse.Instance;
         base.Initialize();
@@ -29,17 +39,38 @@ public class Game1 : Game
 
     protected override void LoadContent()
     {
-        _spriteBatch = new SpriteBatch(GraphicsDevice);
+        const int VIRTUAL_W = 800;
+        const int VIRTUAL_H = 600;
+
+        _renderTarget = new RenderTarget2D(GraphicsDevice, VIRTUAL_W, VIRTUAL_H);
+        _screen = new Screen(_renderTarget);
+        _spritesRenderer = new SpritesRenderer(GraphicsDevice);
+
+
+        _renderer = new ShapesRenderer(GraphicsDevice);
 
         // TODO: use this.Content to load your game content here
     }
 
     protected override void Update(GameTime gameTime)
     {
-        if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || Keyboard.GetState().IsKeyDown(Keys.Escape))
-            Exit();
+        
+        int? x = null;
+        int? y = null;
+        if (_mouse.GetScreenPosition(_screen).HasValue)
+        {
+            x = (int)_mouse.GetScreenPosition(_screen).Value.X;
+            y = (int)_mouse.GetScreenPosition(_screen).Value.Y;
+        }
 
-        // TODO: Add your update logic here
+        if (_mouse.IsLeftButtonClicked())
+        {
+            if (x.HasValue && y.HasValue)
+            {
+                _circles.Add(ShapesFactory.CreateCircle((float)x, (float)y, 20,new Colour(20,20,20)));
+            }
+        }
+
 
         base.Update(gameTime);
     }
@@ -47,9 +78,16 @@ public class Game1 : Game
     protected override void Draw(GameTime gameTime)
     {
         GraphicsDevice.Clear(Color.CornflowerBlue);
+        _screen.Set();
+        foreach (ICircle circle in _circles)
+        {
+            _renderer.Begin();
+            _renderer.DrawShape(circle);
+            _renderer.End();
+        }
 
-        // TODO: Add your drawing code here
-
+        _screen.UnSet();
+        _screen.Present(_spritesRenderer, textureFiltering: true);
         base.Draw(gameTime);
     }
 }
