@@ -60,5 +60,22 @@ namespace ShapeLibrary.Tests
             Assert.ThrowsException<ArgumentException>(() =>
                 new Circle(0f, -1f, 5f, new Colour(0, 0, 0)));
         }
+
+        [TestMethod]
+        public void All_Vertices_Lie_On_Circle()
+        {
+            var cx = 3f;
+            var cy = 4f;
+            var r = 10f;
+            var c = new Circle(cx, cy, r, new Colour(0, 0, 0));
+
+            foreach (var p in c.Vertices)
+            {
+                var dx = p.X - cx;
+                var dy = p.Y - cy;
+                var dist = MathF.Sqrt(dx * dx + dy * dy);
+                Assert.AreEqual(r, dist, 1e-3, "A vertex is not at the expected radius.");
+            }
+        }
     }
 }
