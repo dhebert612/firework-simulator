@@ -48,10 +48,9 @@ namespace Fireworks
             _counter++;
             ApplyGravity();
             Velocity += Acceleration * _counter;
-            ApplyVelocity(Velocity);
             Position += Velocity;
             Lifespan -= 1;
-            Circle = ShapesFactory.CreateCircle(Circle.Center.X, Circle.Center.Y, 3f, Colour)
+            Circle = ShapesFactory.CreateCircle(Position.X, Position.Y, 3f, Colour);
         }
 
        }

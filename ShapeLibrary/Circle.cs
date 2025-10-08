@@ -38,10 +38,10 @@ namespace ShapeLibrary
 
         public Circle(float x, float y, float radius, Colour colour)
         {
-            if (x < 0 || y < 0)
-            {
-                throw new ArgumentException("X and Y must be above 0");
-            }
+            //if (x < 0 || y < 0)
+            //{
+            //    throw new ArgumentException("X and Y must be above 0");
+            //}
             Center = new Vector(x, y);
             Radius = radius;
             Colour = colour;

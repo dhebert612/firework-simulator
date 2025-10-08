@@ -6,6 +6,7 @@ using Microsoft.Xna.Framework.Input;
 using ShapeLibrary;
 using System.Collections.Generic;
 using Fireworks;
+using System;
 
 namespace FireworksSimulator;
 
@@ -61,6 +62,7 @@ public class Game1 : Game
         
         int? x = null;
         int? y = null;
+        Random random = new Random();
         if (_mouse.GetScreenPosition(_screen).HasValue)
         {
             x = (int)_mouse.GetScreenPosition(_screen).Value.X;
@@ -69,10 +71,11 @@ public class Game1 : Game
 
         if (_mouse.IsLeftButtonClicked())
         {
-            if (x.HasValue && y.HasValue)
-            {
-                _circles.Add(ShapesFactory.CreateCircle((float)x, (float)y, 20, new Colour(255, 255, 0)));
-            }
+            var p = ParticleFactory.CreateNewParticle((float)x, (float)y, new Colour(255, 200, 50), 120);
+            float vx = (float)(random.NextDouble() * (10 - -10.0)) + -10;
+            float vy = (float)(random.NextDouble() * (10 - -10.0)) + -10;
+            p.ApplyVelocity(new Vector(vx, vy));
+            _particles.Add(p);
         }
         if (_mouse.IsRightButtonClicked())
         {
@@ -88,6 +91,15 @@ public class Game1 : Game
         }
         _keyboard.Update();
         _mouse.Update();
+        foreach (var p in _particles)
+        {
+            p.Update();
+        }
+        for (int i = _particles.Count - 1; i >= 0; i--)
+        {
+            if (_particles[i].Done)
+                _particles.RemoveAt(i);
+        }
         base.Update(gameTime);
     }
 
@@ -103,6 +115,10 @@ public class Game1 : Game
         foreach(IRectangle rectangle in _rectangles)
         {
             _renderer.DrawShape(rectangle, 2);
+        }
+        foreach(IParticle p in _particles)
+        {
+            _renderer.DrawShape(p.Circle, 2);
         }
         _renderer.End();
 
