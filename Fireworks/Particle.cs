@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 [assembly: InternalsVisibleTo("FireworksTests")]
 namespace Fireworks
 {
-    public class Particle : IParticle
+    internal class Particle : IParticle
     {
         private const float _gravity = 0.2f;
         public Vector Acceleration { get; private set; }
