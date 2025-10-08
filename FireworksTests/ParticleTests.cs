@@ -74,5 +74,22 @@ namespace Fireworks.Tests
             Assert.AreEqual(2, p.Lifespan);
             Assert.AreEqual(p.Position, p.Circle.Center, "Circle must follow position each frame.");
         }
+
+        [TestMethod]
+        public void Update_TwoFrames_Matches_Expected_Velocity_And_Position_Change()
+        {
+            var p = new Particle(0f, 0f, new Colour(0, 0, 0), lifespan: 5);
+
+            // Frame 1: v=(0,0)+(0,0.2*1)=(0,0.2), pos=(0,0.2)
+            p.Update();
+            // Frame 2: v=(0,0.2)+(0,0.2*2)=(0,0.6), pos=(0,0.2)+(0,0.6)=(0,0.8)
+            p.Update();
+
+            Assert.AreEqual(0f, p.Velocity.X, EPS);
+            Assert.AreEqual(0.6f, p.Velocity.Y, EPS);
+            Assert.AreEqual(0f, p.Position.X, EPS);
+            Assert.AreEqual(0.8f, p.Position.Y, EPS);
+            Assert.AreEqual(3, p.Lifespan);
+        }
     }
 }
