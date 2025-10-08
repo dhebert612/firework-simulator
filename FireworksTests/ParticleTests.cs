@@ -56,5 +56,23 @@ namespace Fireworks.Tests
             Assert.AreEqual(0f, p.Acceleration.X, EPS);
             Assert.AreEqual(0.2f, p.Acceleration.Y, EPS);
         }
+
+        [TestMethod]
+        public void Update_OneFrame_Integrates_With_Counter1()
+        {
+            var p = new Particle(0f, 0f, new Colour(0, 0, 0), lifespan: 3);
+            // No initial velocity
+            p.Update();
+
+            // After 1st update:
+            // v += (0, 0.2*1) => (0, 0.2)
+            // x += v          => (0, 0.2)
+            Assert.AreEqual(0f, p.Velocity.X, EPS);
+            Assert.AreEqual(0.2f, p.Velocity.Y, EPS);
+            Assert.AreEqual(0f, p.Position.X, EPS);
+            Assert.AreEqual(0.2f, p.Position.Y, EPS);
+            Assert.AreEqual(2, p.Lifespan);
+            Assert.AreEqual(p.Position, p.Circle.Center, "Circle must follow position each frame.");
+        }
     }
 }
