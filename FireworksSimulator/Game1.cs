@@ -5,6 +5,7 @@ using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using ShapeLibrary;
 using System.Collections.Generic;
+using Fireworks;
 
 namespace FireworksSimulator;
 
@@ -19,6 +20,7 @@ public class Game1 : Game
     private SpritesRenderer _spritesRenderer;
     private List<ICircle> _circles;
     private List<IRectangle> _rectangles;
+    private List<IParticle> _particles;
 
     public Game1()
     {
@@ -35,6 +37,7 @@ public class Game1 : Game
         _rectangles = new List<IRectangle>();
         _keyboard = CustomKeyboard.Instance;
         _mouse = CustomMouse.Instance;
+        _particles = new List<IParticle>();
         base.Initialize();
     }
 
