@@ -104,5 +104,17 @@ namespace Fireworks.Tests
             Assert.AreNotSame(c0, c1, "Circle is expected to be rebuilt each frame in current implementation.");
             Assert.AreEqual(p.Position, c1.Center);
         }
+
+        [TestMethod]
+        public void Done_Becomes_True_After_Lifespan_Reaches_Zero()
+        {
+            var p = new Particle(0f, 0f, new Colour(0, 0, 0), lifespan: 2);
+
+            Assert.IsFalse(p.Done);
+            p.Update();  // lifespan 1
+            Assert.IsFalse(p.Done);
+            p.Update();  // lifespan 0
+            Assert.IsTrue(p.Done, "Done should be true when lifespan <= 0.");
+        }
     }
 }
