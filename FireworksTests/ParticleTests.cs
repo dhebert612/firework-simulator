@@ -26,10 +26,14 @@ namespace Fireworks.Tests
             Assert.AreEqual(p.Position, p.Circle.Center, "Circle center must match particle position.");
         }
 
-        [TestMethod()]
-        public void ApplyGravityTest()
+        [TestMethod]
+        public void Ctor_Throws_On_NonPositive_Lifespan()
         {
-            Assert.Fail();
+            Assert.ThrowsException<ArgumentException>(() =>
+                new Particle(0f, 0f, new Colour(0, 0, 0), lifespan: 0));
+
+            Assert.ThrowsException<ArgumentException>(() =>
+                new Particle(0f, 0f, new Colour(0, 0, 0), lifespan: -3));
         }
 
         [TestMethod()]
