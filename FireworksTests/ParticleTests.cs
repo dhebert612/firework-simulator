@@ -48,10 +48,13 @@ namespace Fireworks.Tests
             Assert.AreEqual(-1.5f, p.Velocity.Y, EPS);
         }
 
-        [TestMethod()]
-        public void UpdateTest()
+        [TestMethod]
+        public void ApplyGravity_Sets_Acceleration_To_0_0p2()
         {
-            Assert.Fail();
+            var p = new Particle(0f, 0f, new Colour(0, 0, 0), lifespan: 5);
+            p.ApplyGravity();
+            Assert.AreEqual(0f, p.Acceleration.X, EPS);
+            Assert.AreEqual(0.2f, p.Acceleration.Y, EPS);
         }
     }
 }
