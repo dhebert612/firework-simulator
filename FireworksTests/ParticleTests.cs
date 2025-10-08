@@ -36,10 +36,16 @@ namespace Fireworks.Tests
                 new Particle(0f, 0f, new Colour(0, 0, 0), lifespan: -3));
         }
 
-        [TestMethod()]
-        public void ApplyVelocityTest()
+        [TestMethod]
+        public void ApplyVelocity_Is_Additive()
         {
-            Assert.Fail();
+            var p = new Particle(0f, 0f, new Colour(0, 0, 0), lifespan: 5);
+
+            p.ApplyVelocity(new Vector(1f, -2f));
+            p.ApplyVelocity(new Vector(-0.5f, 0.5f));
+
+            Assert.AreEqual(0.5f, p.Velocity.X, EPS);
+            Assert.AreEqual(-1.5f, p.Velocity.Y, EPS);
         }
 
         [TestMethod()]
