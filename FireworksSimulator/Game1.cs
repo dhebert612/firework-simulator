@@ -91,12 +91,9 @@ public class Game1 : Game
         }
         _keyboard.Update();
         _mouse.Update();
-        foreach (var p in _particles)
-        {
-            p.Update();
-        }
         for (int i = _particles.Count - 1; i >= 0; i--)
         {
+            _particles[i].Update();
             if (_particles[i].Done)
                 _particles.RemoveAt(i);
         }
