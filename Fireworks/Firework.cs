@@ -22,7 +22,7 @@ namespace Fireworks
             }
         }
 
-        public Firework(int width, int height, Colour colour, IExplosionPattern explosionPattern)
+        public Firework(int width, int height, Colour colour)
         {
             Random random = new Random();
             int x = random.Next(width + 1);
@@ -60,6 +60,14 @@ namespace Fireworks
                     Random random = new Random();
                     int lifespan = random.Next(60, 81);
                     Particles.Add(ParticleFactory.CreateNewParticle(Launcher.Position.X, Launcher.Position.Y, Colour, lifespan));
+                }
+                foreach(IParticle p in Particles)
+                {
+                    p.Update();
+                    if (p.Done)
+                    {
+                        Particles.Remove(p);
+                    }
                 }
             }
         }

@@ -22,6 +22,8 @@ public class Game1 : Game
     private List<ICircle> _circles;
     private List<IRectangle> _rectangles;
     private List<IParticle> _particles;
+    private FireworkEnvironment _fireworkEnvironment;
+    private Texture2D _fadeTexture;
 
     public Game1()
     {
@@ -39,6 +41,7 @@ public class Game1 : Game
         _keyboard = CustomKeyboard.Instance;
         _mouse = CustomMouse.Instance;
         _particles = new List<IParticle>();
+
         base.Initialize();
     }
 
@@ -50,6 +53,9 @@ public class Game1 : Game
         _renderTarget = new RenderTarget2D(GraphicsDevice, VIRTUAL_W, VIRTUAL_H);
         _screen = new Screen(_renderTarget);
         _spritesRenderer = new SpritesRenderer(GraphicsDevice);
+        _fireworkEnvironment = new FireworkEnvironment();
+        _fadeTexture = new Texture2D(GraphicsDevice, 1, 1);
+        _fadeTexture.SetData(new[] { Color.White });
 
 
         _renderer = new ShapesRenderer(GraphicsDevice);
@@ -63,6 +69,12 @@ public class Game1 : Game
         int? x = null;
         int? y = null;
         Random random = new Random();
+        if (_keyboard.IsKeyClicked(Keys.Space))
+        {
+            Colour c = new Colour();
+            IFirework f = FireworkFactory.CreateNewFirework(_screen.Width, _screen.Height, c);
+            _fireworkEnvironment.AddFireWork(f);
+        }
         if (_mouse.GetScreenPosition(_screen).HasValue)
         {
             x = (int)_mouse.GetScreenPosition(_screen).Value.X;
