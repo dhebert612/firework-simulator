@@ -72,7 +72,10 @@ public class Game1 : Game
         if (_keyboard.IsKeyClicked(Keys.Space))
         {
             Colour c = new Colour();
-            IFirework f = FireworkFactory.CreateNewFirework(_screen.Width, _screen.Height, c);
+            float vx = (float)(random.NextDouble() * (10 - -10.0)) + -10;
+            float vy = (float)(random.NextDouble() * (10 - -10.0)) + -10;
+            IExplosionPattern pattern = new ExplosionPattern(new Vector(vx,vy));
+            IFirework f = FireworkFactory.CreateNewFirework(_screen.Width, _screen.Height, c, pattern);
             _fireworkEnvironment.AddFireWork(f);
         }
         if (_mouse.GetScreenPosition(_screen).HasValue)
@@ -109,6 +112,7 @@ public class Game1 : Game
             if (_particles[i].Done)
                 _particles.RemoveAt(i);
         }
+        _fireworkEnvironment.Update();
         base.Update(gameTime);
     }
 

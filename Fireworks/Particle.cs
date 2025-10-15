@@ -23,7 +23,6 @@ namespace Fireworks
             }
         }
         public int Lifespan { get; private set; }
-        private int _counter = 0;
 
         public Particle(float x, float y, Colour colour, int lifespan)
         {
@@ -46,9 +45,8 @@ namespace Fireworks
 
         public void Update()
         {
-            _counter++;
             ApplyGravity();
-            Velocity += Acceleration * _counter;
+            Velocity += Acceleration;
             Position += Velocity;
             Lifespan -= 1;
             Circle = ShapesFactory.CreateCircle(Position.X, Position.Y, 3f, Colour);

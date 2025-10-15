@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Fireworks
 {
-    internal class ExplosionPattern : IExplosionPattern
+    public class ExplosionPattern : IExplosionPattern
     {
         public int NumberOfParticles { get; } 
 
@@ -18,12 +18,13 @@ namespace Fireworks
         public ExplosionPattern(Vector launchVelocity)
         {
             Random random = new Random();
-            int numberOfParicles = random.Next(60,101);
-            float vx = (float)(random.NextDouble() * (10 - -10.0)) + -10;
-            float vy = (float)(random.NextDouble() * (10 - -10.0)) + -10;
-            NumberOfParticles = numberOfParicles;
-            ExplosionVelocity = new Vector(vx, vy + launchVelocity.Y);
-            LaunchVelocity = launchVelocity;
+            NumberOfParticles = random.Next(60, 101);
+
+            float vx = (float)(random.NextDouble() * 20.0 - 10.0);
+            float vy = (float)(random.NextDouble() * 20.0 - 10.0);
+            ExplosionVelocity = new Vector(vx, vy);
+
+            LaunchVelocity = new Vector(0f, launchVelocity.Y);
         }
     }
 }

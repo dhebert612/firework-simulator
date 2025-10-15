@@ -11,7 +11,6 @@ namespace Fireworks
     internal class Firework : IFirework
     {
         public Colour Colour { get; }
-        public IExplosionPattern ExplosionPattern { get; set; }
         public IParticle Launcher {  get; }
         public List<IParticle> Particles { get; }
         public bool Exploded
@@ -21,54 +20,63 @@ namespace Fireworks
                 return Launcher.Done;
             }
         }
+        private bool _hasExploded = false;
+        private IExplosionPattern _explosionPattern;
+        private Random _random = new Random();
 
-        public Firework(int width, int height, Colour colour)
+        public Firework(int width, int height, Colour colour, IExplosionPattern explosionPattern)
         {
-            Random random = new Random();
-            int x = random.Next(width + 1);
+            int x = _random.Next(width + 1);
             int y = height;
             Colour = colour;
-            int lifespan = random.Next(60, 121);
+            int lifespan = _random.Next(60, 121);
             Launcher = ParticleFactory.CreateNewParticle(x, y, Colour, lifespan);
+            _explosionPattern = explosionPattern;
         }
         
-        public Firework(int width, int height, Colour colour, int lifespan, IExplosionPattern explosionPattern) 
+        public Firework(int width, int height, int x, int y, Colour colour, int lifespan, IExplosionPattern explosionPattern) 
         {
-            Random random = new Random();
-            int x = random.Next(width + 1);
-            int y = height;
             Launcher = ParticleFactory.CreateNewParticle(x, y, colour, lifespan);
+            _explosionPattern = explosionPattern;
         }
 
         public void Launch()
         {
-            Random random = new Random();
-            float vx = (float)(random.NextDouble() * (10 - -10.0)) + -10;
-            float vy = (float)(random.NextDouble() * (10 - -10.0)) + -10;
-            Vector velocity = new Vector(vx, vy);
-            Launcher.ApplyVelocity(velocity);
+            
+            Launcher.ApplyVelocity(_explosionPattern.LaunchVelocity);
         }
 
         public void Update()
         {
-            Launcher.Update();
-            if (Exploded)
+            if (!_hasExploded)
             {
-                ExplosionPattern = new ExplosionPattern(Launcher.Velocity);
-                for (int i = 0; i < ExplosionPattern.NumberOfParticles; i++)
+                Launcher.Update();
+
+                if (Exploded)
                 {
-                    Random random = new Random();
-                    int lifespan = random.Next(60, 81);
-                    Particles.Add(ParticleFactory.CreateNewParticle(Launcher.Position.X, Launcher.Position.Y, Colour, lifespan));
-                }
-                foreach(IParticle p in Particles)
-                {
-                    p.Update();
-                    if (p.Done)
+                    _hasExploded = true;
+
+                    for (int i = 0; i < _explosionPattern.NumberOfParticles; i++)
                     {
-                        Particles.Remove(p);
+                        int fragLifespan = _random.Next(60, 81);
+
+                        var frag = ParticleFactory.CreateNewParticle(
+                            Launcher.Position.X,
+                            Launcher.Position.Y,
+                            Colour,
+                            fragLifespan
+                        );
+
+                        Particles.Add(frag);
                     }
                 }
+            }
+            for (int i = Particles.Count - 1; i >= 0; i--)
+            {
+                var p = Particles[i];
+                p.ApplyVelocity(_explosionPattern.ExplosionVelocity);
+                p.Update();
+                if (p.Done) Particles.RemoveAt(i);
             }
         }
     }
