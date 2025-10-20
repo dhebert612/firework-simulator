@@ -56,10 +56,11 @@ namespace Fireworks
                 if (Exploded)
                 {
                     _hasExploded = true;
+                    var baseVel = Launcher.Velocity;
 
                     for (int i = 0; i < _explosionPattern.NumberOfParticles; i++)
                     {
-                        int fragLifespan = _random.Next(60, 81);
+                        int fragLifespan = _random.Next(20,40);
 
                         var frag = ParticleFactory.CreateNewParticle(
                             Launcher.Position.X,
@@ -67,7 +68,8 @@ namespace Fireworks
                             Colour,
                             fragLifespan
                         );
-
+                        
+                        frag.ApplyVelocity(baseVel + _explosionPattern.ExplosionVelocity);
                         Particles.Add(frag);
                     }
                 }
@@ -75,7 +77,6 @@ namespace Fireworks
             for (int i = Particles.Count - 1; i >= 0; i--)
             {
                 var p = Particles[i];
-                p.ApplyVelocity(_explosionPattern.ExplosionVelocity);
                 p.Update();
                 if (p.Done) Particles.RemoveAt(i);
             }

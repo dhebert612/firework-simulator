@@ -135,7 +135,6 @@ public class Game1 : Game
         }
         foreach (var fw in _fireworkEnvironment.Fireworks)
         {
-            // draw launcher until it explodes (optional to hide after)
             if (!fw.Exploded)
                 _renderer.DrawShape(fw.Launcher.Circle, 2);
 

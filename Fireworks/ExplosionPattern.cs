@@ -11,7 +11,14 @@ namespace Fireworks
     {
         public int NumberOfParticles { get; } 
 
-        public Vector ExplosionVelocity { get; }
+        public Vector ExplosionVelocity { 
+            get{
+                Random random = new Random();
+                float vx = (float)(random.NextDouble() * 20.0 - 10.0);
+                float vy = (float)(random.NextDouble() * 20.0 - 10.0);
+                return new Vector(vx, vy);
+            } 
+        }
 
         public Vector LaunchVelocity { get; }
 
@@ -20,11 +27,7 @@ namespace Fireworks
             Random random = new Random();
             NumberOfParticles = random.Next(60, 101);
 
-            float vx = (float)(random.NextDouble() * 20.0 - 10.0);
-            float vy = (float)(random.NextDouble() * 20.0 - 10.0);
-            ExplosionVelocity = new Vector(vx, vy);
-
             LaunchVelocity = new Vector(0f, launchVelocity.Y);
-        }
+        } 
     }
 }
