@@ -71,7 +71,10 @@ public class Game1 : Game
         Random random = new Random();
         if (_keyboard.IsKeyClicked(Keys.Space))
         {
-            Colour c = new Colour(255, 255, 0);
+            int r = random.Next(0, 256);
+            int g = random.Next(0, 256);
+            int b = random.Next(0, 256);
+            Colour c = new Colour(r, g, b);
             float vx = (float)(random.NextDouble() * (-8 - -15.0)) + -15;
             float vy = (float)(random.NextDouble() * (-8 - -15.0)) + -15;
             IExplosionPattern pattern = new ExplosionPattern(new Vector(vx,vy));

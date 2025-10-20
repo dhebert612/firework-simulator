@@ -61,11 +61,15 @@ namespace Fireworks
                     for (int i = 0; i < _explosionPattern.NumberOfParticles; i++)
                     {
                         int fragLifespan = _random.Next(20,40);
+                        int r = _random.Next(0, 256);
+                        int g = _random.Next(0, 256);
+                        int b = _random.Next(0, 256);
+                        Colour colour = new Colour(r,g,b);
 
                         var frag = ParticleFactory.CreateNewParticle(
                             Launcher.Position.X,
                             Launcher.Position.Y,
-                            Colour,
+                            colour,
                             fragLifespan
                         );
                         
