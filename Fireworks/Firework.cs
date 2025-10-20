@@ -1,11 +1,12 @@
-﻿using ShapeLibrary;
+﻿using Fireworks;
+using ShapeLibrary;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
-using Fireworks;
-
+[assembly: InternalsVisibleTo("FireworksTests")]
 namespace Fireworks
 {
     internal class Firework : IFirework
