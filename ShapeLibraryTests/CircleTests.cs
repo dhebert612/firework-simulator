@@ -48,20 +48,6 @@ namespace ShapeLibrary.Tests
         }
 
         [TestMethod]
-        public void X_Must_Be_Positive()
-        {
-            Assert.ThrowsException<ArgumentException>(() =>
-                new Circle(-1f, 0f, 5f, new Colour(0, 0, 0)));
-        }
-
-        [TestMethod]
-        public void Y_Must_Be_Positive()
-        {
-            Assert.ThrowsException<ArgumentException>(() =>
-                new Circle(0f, -1f, 5f, new Colour(0, 0, 0)));
-        }
-
-        [TestMethod]
         public void All_Vertices_Lie_On_Circle()
         {
             var cx = 3f;

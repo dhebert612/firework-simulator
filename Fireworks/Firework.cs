@@ -26,10 +26,11 @@ namespace Fireworks
 
         public Firework(int width, int height, Colour colour, IExplosionPattern explosionPattern)
         {
+            Particles = new List<IParticle>();
             int x = _random.Next(width + 1);
             int y = height;
             Colour = colour;
-            int lifespan = _random.Next(60, 121);
+            int lifespan = _random.Next(30, 60);
             Launcher = ParticleFactory.CreateNewParticle(x, y, Colour, lifespan);
             _explosionPattern = explosionPattern;
         }

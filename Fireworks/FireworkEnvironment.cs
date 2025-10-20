@@ -17,6 +17,7 @@ namespace Fireworks
 
         public void AddFireWork(IFirework firework)
         {
+            firework.Launch();
             Fireworks.Add(firework);
         }
 

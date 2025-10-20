@@ -71,9 +71,9 @@ public class Game1 : Game
         Random random = new Random();
         if (_keyboard.IsKeyClicked(Keys.Space))
         {
-            Colour c = new Colour();
-            float vx = (float)(random.NextDouble() * (10 - -10.0)) + -10;
-            float vy = (float)(random.NextDouble() * (10 - -10.0)) + -10;
+            Colour c = new Colour(255, 255, 0);
+            float vx = (float)(random.NextDouble() * (-8 - -15.0)) + -15;
+            float vy = (float)(random.NextDouble() * (-8 - -15.0)) + -15;
             IExplosionPattern pattern = new ExplosionPattern(new Vector(vx,vy));
             IFirework f = FireworkFactory.CreateNewFirework(_screen.Width, _screen.Height, c, pattern);
             _fireworkEnvironment.AddFireWork(f);
@@ -132,6 +132,15 @@ public class Game1 : Game
         foreach(IParticle p in _particles)
         {
             _renderer.DrawShape(p.Circle, 2);
+        }
+        foreach (var fw in _fireworkEnvironment.Fireworks)
+        {
+            // draw launcher until it explodes (optional to hide after)
+            if (!fw.Exploded)
+                _renderer.DrawShape(fw.Launcher.Circle, 2);
+
+            foreach (var p in fw.Particles)
+                _renderer.DrawShape(p.Circle, 2);
         }
         _renderer.End();
 
