@@ -81,12 +81,12 @@ public class Game1 : Game
     protected override void Draw(GameTime gameTime)
     {
         _screen.Set();
-        GraphicsDevice.Clear(Color.White);
+        GraphicsDevice.Clear(Color.Navy);
         _spritesRenderer.Begin(false);
         _spritesRenderer.Draw(
             _fadeTexture,
             new Microsoft.Xna.Framework.Rectangle(0, 0, _screen.Width, _screen.Height),
-            Color.Black * 0.10f
+            Color.Black * 0.80f
         );
         _spritesRenderer.End();
         _renderer.Begin();
