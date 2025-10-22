@@ -32,17 +32,26 @@ namespace Fireworks
             Lifespan = lifespan;
             Circle = ShapesFactory.CreateCircle(x, y, 3f, colour);
         }
-
+        
+        //Apply constant downward gravity for each frame positive y for down the screen
         public void ApplyGravity()
         {
             Acceleration = new Vector(0, _gravity);
         }
 
+        //Apply velocity to add an initial impulse
         public void ApplyVelocity(Vector velocity)
         {
             Velocity += velocity;
         }
 
+        /*
+         * Applies gravity
+         * intergrates acceleration to velocity
+         * velocity changes the position of the particle
+         * decrements lifespan
+         * create new circle to render
+         */
         public void Update()
         {
             ApplyGravity();

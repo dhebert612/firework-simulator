@@ -8,6 +8,8 @@ namespace Fireworks
 {
     public class FireworkEnvironment
     {
+        //Controls all the fireworks and keeps track of them
+        //Ensure that it caps at 50 total fireworks
         public List<IFirework> Fireworks { get; }
 
         public FireworkEnvironment()
@@ -19,6 +21,7 @@ namespace Fireworks
         {
             firework.Launch();
             Fireworks.Add(firework);
+            Clear();
         }
 
         public void Update()

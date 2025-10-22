@@ -21,6 +21,7 @@ public class Game1 : Game
     private SpritesRenderer _spritesRenderer;
     private FireworkEnvironment _fireworkEnvironment;
     private Texture2D _fadeTexture;
+    private Random _random = new Random();
 
     public Game1()
     {
@@ -30,14 +31,15 @@ public class Game1 : Game
         Window.AllowUserResizing = true;
     }
 
+    //Instantiate non UI variables
     protected override void Initialize()
     {
-        // TODO: Add your initialization logic here
         _keyboard = CustomKeyboard.Instance;
         _mouse = CustomMouse.Instance;
         base.Initialize();
     }
 
+    //Instantiate UI variables that can be resourceful
     protected override void LoadContent()
     {
         const int VIRTUAL_W = 800;
@@ -49,24 +51,24 @@ public class Game1 : Game
         _fireworkEnvironment = new FireworkEnvironment();
         _fadeTexture = new Texture2D(GraphicsDevice, 1, 1);
         _fadeTexture.SetData(new[] { Color.White });
-
-
         _renderer = new ShapesRenderer(GraphicsDevice);
-
-        // TODO: use this.Content to load your game content here
     }
 
+    /*
+     *Update game logic
+     *On space press create firework
+     *Update mouse, keyboard, fireworkEnv, and game time
+     */
     protected override void Update(GameTime gameTime)
     {
-        Random random = new Random();
         if (_keyboard.IsKeyClicked(Keys.Space))
         {
-            int r = random.Next(0, 256);
-            int g = random.Next(0, 256);
-            int b = random.Next(0, 256);
+            int r = _random.Next(0, 256);
+            int g = _random.Next(0, 256);
+            int b = _random.Next(0, 256);
             Colour c = new Colour(r, g, b);
-            float vx = (float)(random.NextDouble() * (-8 - -15.0)) + -15;
-            float vy = (float)(random.NextDouble() * (-8 - -15.0)) + -15;
+            float vx = (float)(_random.NextDouble() * (-8 - -15.0)) + -15;
+            float vy = (float)(_random.NextDouble() * (-8 - -15.0)) + -15;
             IExplosionPattern pattern = new ExplosionPattern(new Vector(vx,vy));
             IFirework f = FireworkFactory.CreateNewFirework(_screen.Width, _screen.Height, c, pattern);
             _fireworkEnvironment.AddFireWork(f);
@@ -78,6 +80,7 @@ public class Game1 : Game
         base.Update(gameTime);
     }
 
+    //Draws fireworks on screen
     protected override void Draw(GameTime gameTime)
     {
         _screen.Set();

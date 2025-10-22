@@ -17,6 +17,11 @@ namespace ShapeLibrary
         public float Height { get; }
         public Colour Colour { get; }
         private List<Vector>? _vertices;
+        /*
+         * Calculate vertices of the triangle
+         * contstruct from Upper-left, Upper-right, Lower-right, and Lower-Left
+         * Lazy instantiate to avoid work unless it is needed
+         */
         public List<Vector> Vertices
         {
             get

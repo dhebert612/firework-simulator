@@ -9,23 +9,25 @@ namespace Fireworks
 {
     public class ExplosionPattern : IExplosionPattern
     {
+        private Random _random = new Random();
         public int NumberOfParticles { get; } 
-
+        
+        //Create random impulse for each fragment
         public Vector ExplosionVelocity { 
             get{
-                Random random = new Random();
-                float vx = (float)(random.NextDouble() * 20.0 - 10.0);
-                float vy = (float)(random.NextDouble() * 20.0 - 10.0);
+                //range [-10, 10]
+                float vx = (float)(_random.NextDouble() * 20.0 - 10.0);
+                float vy = (float)(_random.NextDouble() * 20.0 - 10.0);
                 return new Vector(vx, vy);
             } 
         }
 
+        //Velocity for initial particle
         public Vector LaunchVelocity { get; }
 
         public ExplosionPattern(Vector launchVelocity)
         {
-            Random random = new Random();
-            NumberOfParticles = random.Next(60, 101);
+            NumberOfParticles = _random.Next(60, 101);
 
             LaunchVelocity = new Vector(0f, launchVelocity.Y);
         } 

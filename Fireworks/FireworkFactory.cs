@@ -7,6 +7,11 @@ using System.Threading.Tasks;
 
 namespace Fireworks
 {
+    /*
+     *Determine how particles are created and return interface so callers don't depend on the concrete class
+     *Returns interface to make it easier to change implementation of particle just need to change one line
+     *Instead of every call of the concreate class
+     */
     public class FireworkFactory
     {
         public static IFirework CreateNewFirework(int width, int height, Colour colour, IExplosionPattern explosionPattern)

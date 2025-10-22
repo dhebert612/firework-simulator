@@ -16,6 +16,14 @@ namespace ShapeLibrary
         public Colour Colour { get; }
         public Vector Center { get; }
         private List<Vector>? _vertices;
+        /*
+         * Construct 'circle' by calculate each point of the 'circle'
+         * Circle has 50 points each point is calculated with
+         * q = 2pi/50
+         * x = x(center) + (r * cos(q*i))
+         * y = y(center) + (r * sin(q*i))
+         *Lazy instantiate to avoid work unless it is needed 
+         */
         public List<Vector> Vertices
         {
             get

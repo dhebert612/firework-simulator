@@ -38,16 +38,26 @@ namespace Fireworks
         
         public Firework(int width, int height, int x, int y, Colour colour, int lifespan, IExplosionPattern explosionPattern) 
         {
-            Launcher = ParticleFactory.CreateNewParticle(x, y, colour, lifespan);
+            Particles = new List<IParticle>();
+            Colour = colour;
+            Launcher = ParticleFactory.CreateNewParticle(x, y, Colour, lifespan);
             _explosionPattern = explosionPattern;
         }
 
+        //Apply intial impulse for launch
         public void Launch()
         {
             
             Launcher.ApplyVelocity(_explosionPattern.LaunchVelocity);
         }
 
+        /*
+         * checks if not exploded to update single launcher particle
+         * if exploded then create all the particles from explosion particle
+         * add random velocity to each fragment
+         * give it a random lifespan
+         * finally update all the particles
+         */
         public void Update()
         {
             if (!_hasExploded)
