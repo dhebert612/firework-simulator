@@ -10,13 +10,20 @@ namespace Fireworks
 {
     public class ShapesExplosion : IExplosionPattern
     {
+        private readonly Random _rng = new Random();
+        private const float JITTER = 0.15f;
+
         public int NumberOfParticles { get; }
-        public Vector ExplosionVelocity {
+        public Vector ExplosionVelocity
+        {
             get
             {
-                _counter++;
-                return _explosionVectors[_counter];
-            } 
+                if (_explosionVectors.Count == 0) return new Vector(0, 0);
+                _counter = (_counter + 1) % _explosionVectors.Count;
+                var v = _explosionVectors[_counter];
+                float scale = 1f + ((float)_rng.NextDouble() * 2f - 1f) * JITTER;
+                return v * scale;
+            }
         }
         public Vector LaunchVelocity { get; }
         public int ExplosionLifeSpan { get; }
@@ -31,11 +38,11 @@ namespace Fireworks
             _explosionVectors = new List<Vector>();
             _shape = shape;
             NumberOfParticles = _shape.Vertices.Count;
-            for (int i = 0; i < NumberOfParticles; i++) {
-                _explosionVectors.Add(_shape.Vertices[0] - _shape.Vertices[i]);
-            }
 
+            for (int i = 0; i < NumberOfParticles; i++)
+            {
+                _explosionVectors.Add(_shape.Vertices[i] - _shape.Center);
+            }
         }
     }
 }
-

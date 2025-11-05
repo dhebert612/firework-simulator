@@ -16,6 +16,7 @@ namespace ShapeLibrary
         public float Width { get; }
         public float Height { get; }
         public Colour Colour { get; }
+        public Vector Center { get; }
         private List<Vector>? _vertices;
         /*
          * Calculate vertices of the triangle
@@ -54,6 +55,7 @@ namespace ShapeLibrary
             Width = width;
             Height = height;
             Colour = colour;
+            Center = new Vector(X + Width * 0.5f, Y + Height * 0.5f);
         }
     }
 }
