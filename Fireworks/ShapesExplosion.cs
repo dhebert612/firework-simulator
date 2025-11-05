@@ -14,12 +14,8 @@ namespace Fireworks
         public Vector ExplosionVelocity {
             get
             {
-                if(_counter <= 5)
-                {
-                    _counter++;
-                    return _explosionVectors[_counter];
-                }
-                return new Vector();
+                _counter++;
+                return _explosionVectors[_counter];
             } 
         }
         public Vector LaunchVelocity { get; }
@@ -28,9 +24,10 @@ namespace Fireworks
         private List<Vector> _explosionVectors;
         private int _counter;
 
-        public ShapesExplosion(IShape shape)
+        public ShapesExplosion(IShape shape, Vector launchVelocity)
         {
-            _counter = 0;
+            LaunchVelocity = new Vector(0f, launchVelocity.Y);
+            _counter = -1;
             _explosionVectors = new List<Vector>();
             _shape = shape;
             NumberOfParticles = _shape.Vertices.Count;

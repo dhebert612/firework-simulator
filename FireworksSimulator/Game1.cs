@@ -70,7 +70,7 @@ public class Game1 : Game
             float vx = (float)(_random.NextDouble() * (-8 - -15.0)) + -15;
             float vy = (float)(_random.NextDouble() * (-8 - -15.0)) + -15;
             IShape circle = ShapesFactory.CreateCircle(vx, vy, 6, c);
-            IExplosionPattern pattern = new ShapesExplosion(circle);
+            IExplosionPattern pattern = new ShapesExplosion(circle, new Vector(vx, vy));
             IFirework f = FireworkFactory.CreateNewFirework(_screen.Width, _screen.Height, c, pattern);
             _fireworkEnvironment.AddFireWork(f);
         }
@@ -87,11 +87,9 @@ public class Game1 : Game
         _screen.Set();
         GraphicsDevice.Clear(Color.Navy);
         _spritesRenderer.Begin(false);
-        _spritesRenderer.Draw(
-            _fadeTexture,
+        _spritesRenderer.Draw(_fadeTexture,
             new Microsoft.Xna.Framework.Rectangle(0, 0, _screen.Width, _screen.Height),
-            Color.Black * 0.80f
-        );
+            Color.Black * 0.10f);
         _spritesRenderer.End();
         _renderer.Begin();
         foreach (var firework in _fireworkEnvironment.Fireworks)
