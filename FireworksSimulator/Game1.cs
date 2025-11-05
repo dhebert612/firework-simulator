@@ -61,7 +61,21 @@ public class Game1 : Game
      */
     protected override void Update(GameTime gameTime)
     {
-        if (_keyboard.IsKeyClicked(Keys.Space))
+        if (_keyboard.IsKeyClicked(Keys.R))
+        {
+            int r = _random.Next(0, 256);
+            int g = _random.Next(0, 256);
+            int b = _random.Next(0, 256);
+            Colour c = new Colour(r, g, b);
+            float vx = (float)(_random.NextDouble() * (-8 - -15.0)) + -15;
+            float vy = (float)(_random.NextDouble() * (-8 - -15.0)) + -15;
+            IShape circle = ShapesFactory.CreateRectangle(0, 0, 8, 4, c);
+            IExplosionPattern pattern = new ShapesExplosion(circle, new Vector(vx, vy));
+            IFirework f = FireworkFactory.CreateNewFirework(_screen.Width, _screen.Height, c, pattern);
+            _fireworkEnvironment.AddFireWork(f);
+        }
+
+        if (_keyboard.IsKeyClicked(Keys.C))
         {
             int r = _random.Next(0, 256);
             int g = _random.Next(0, 256);
@@ -71,6 +85,19 @@ public class Game1 : Game
             float vy = (float)(_random.NextDouble() * (-8 - -15.0)) + -15;
             IShape circle = ShapesFactory.CreateCircle(vx, vy, 6, c);
             IExplosionPattern pattern = new ShapesExplosion(circle, new Vector(vx, vy));
+            IFirework f = FireworkFactory.CreateNewFirework(_screen.Width, _screen.Height, c, pattern);
+            _fireworkEnvironment.AddFireWork(f);
+        }
+
+        if (_keyboard.IsKeyClicked(Keys.Space))
+        {
+            int r = _random.Next(0, 256);
+            int g = _random.Next(0, 256);
+            int b = _random.Next(0, 256);
+            Colour c = new Colour(r, g, b);
+            float vx = (float)(_random.NextDouble() * (-8 - -15.0)) + -15;
+            float vy = (float)(_random.NextDouble() * (-8 - -15.0)) + -15;
+            IExplosionPattern pattern = new ExplosionPattern(new Vector(vx, vy));
             IFirework f = FireworkFactory.CreateNewFirework(_screen.Width, _screen.Height, c, pattern);
             _fireworkEnvironment.AddFireWork(f);
         }
