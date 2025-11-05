@@ -29,7 +29,7 @@ namespace Fireworks
         public ExplosionPattern(Vector launchVelocity)
         {
             NumberOfParticles = _random.Next(60, 101);
-
+            ExplosionLifeSpan = _random.Next(20, 40);
             LaunchVelocity = new Vector(0f, launchVelocity.Y);
         } 
     }

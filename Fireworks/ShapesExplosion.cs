@@ -10,19 +10,15 @@ namespace Fireworks
 {
     public class ShapesExplosion : IExplosionPattern
     {
-        private readonly Random _rng = new Random();
-        private const float JITTER = 0.15f;
+        private readonly Random _random = new Random();
 
         public int NumberOfParticles { get; }
         public Vector ExplosionVelocity
         {
             get
             {
-                if (_explosionVectors.Count == 0) return new Vector(0, 0);
-                _counter = (_counter + 1) % _explosionVectors.Count;
-                var v = _explosionVectors[_counter];
-                float scale = 1f + ((float)_rng.NextDouble() * 2f - 1f) * JITTER;
-                return v * scale;
+                _counter++;
+                return _explosionVectors[_counter];
             }
         }
         public Vector LaunchVelocity { get; }
@@ -33,15 +29,36 @@ namespace Fireworks
 
         public ShapesExplosion(IShape shape, Vector launchVelocity)
         {
+            ExplosionLifeSpan = _random.Next(20, 40);
             LaunchVelocity = new Vector(0f, launchVelocity.Y);
             _counter = -1;
             _explosionVectors = new List<Vector>();
             _shape = shape;
             NumberOfParticles = _shape.Vertices.Count;
 
-            for (int i = 0; i < NumberOfParticles; i++)
+            float minSpeed = 3.5f;
+            float maxSpeed = 3.75f;
+            float jitter = 0.3f;
+            foreach (var v in shape.Vertices)
             {
-                _explosionVectors.Add(_shape.Vertices[i] - _shape.Center);
+                Vector dir;
+                try
+                {
+                    dir = Vector.Normalize(v - shape.Center);
+                }
+                catch (Exception ex)
+                {
+                    continue;
+                }
+
+                float mag = minSpeed + (float)_random.NextDouble() * (maxSpeed - minSpeed);
+
+                var j = new Vector(
+                    ((float)_random.NextDouble() * 2f - 1f) * jitter,
+                    ((float)_random.NextDouble() * 2f - 1f) * jitter
+                );
+
+                _explosionVectors.Add(dir * mag + j);
             }
         }
     }

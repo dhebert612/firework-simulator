@@ -71,7 +71,7 @@ namespace Fireworks
 
                     for (int i = 0; i < _explosionPattern.NumberOfParticles; i++)
                     {
-                        int fragLifespan = _random.Next(20,40);
+                        int fragLifespan = _explosionPattern.ExplosionLifeSpan;
                         int r = _random.Next(0, 256);
                         int g = _random.Next(0, 256);
                         int b = _random.Next(0, 256);

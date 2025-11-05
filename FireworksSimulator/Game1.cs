@@ -44,14 +44,22 @@ public class Game1 : Game
     {
         const int VIRTUAL_W = 800;
         const int VIRTUAL_H = 600;
-
-        _renderTarget = new RenderTarget2D(GraphicsDevice, VIRTUAL_W, VIRTUAL_H);
+        _renderTarget = new RenderTarget2D(
+            GraphicsDevice,
+            VIRTUAL_W, VIRTUAL_H,
+            false,
+            SurfaceFormat.Color,
+            DepthFormat.None,
+            0,
+            RenderTargetUsage.PreserveContents
+        );
         _screen = new Screen(_renderTarget);
         _spritesRenderer = new SpritesRenderer(GraphicsDevice);
         _fireworkEnvironment = new FireworkEnvironment();
         _fadeTexture = new Texture2D(GraphicsDevice, 1, 1);
         _fadeTexture.SetData(new[] { Color.White });
         _renderer = new ShapesRenderer(GraphicsDevice);
+        GraphicsDevice.Clear(Color.Navy);
     }
 
     /*
@@ -112,7 +120,6 @@ public class Game1 : Game
     protected override void Draw(GameTime gameTime)
     {
         _screen.Set();
-        GraphicsDevice.Clear(Color.Navy);
         _spritesRenderer.Begin(false);
         _spritesRenderer.Draw(_fadeTexture,
             new Microsoft.Xna.Framework.Rectangle(0, 0, _screen.Width, _screen.Height),
