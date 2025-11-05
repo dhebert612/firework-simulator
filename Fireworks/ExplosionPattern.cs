@@ -11,6 +11,7 @@ namespace Fireworks
     {
         private Random _random = new Random();
         public int NumberOfParticles { get; } 
+        public int ExplosionLifeSpan { get; }
         
         //Create random impulse for each fragment
         public Vector ExplosionVelocity { 

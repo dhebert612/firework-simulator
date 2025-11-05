@@ -7,5 +7,6 @@ namespace Fireworks
         int NumberOfParticles { get; }
         Vector ExplosionVelocity { get; }
         Vector LaunchVelocity { get; }
+        int ExplosionLifeSpan { get; }
     }
 }

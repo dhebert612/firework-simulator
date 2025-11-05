@@ -69,7 +69,8 @@ public class Game1 : Game
             Colour c = new Colour(r, g, b);
             float vx = (float)(_random.NextDouble() * (-8 - -15.0)) + -15;
             float vy = (float)(_random.NextDouble() * (-8 - -15.0)) + -15;
-            IExplosionPattern pattern = new ExplosionPattern(new Vector(vx,vy));
+            IShape circle = ShapesFactory.CreateCircle(vx, vy, 6, c);
+            IExplosionPattern pattern = new ShapesExplosion(circle);
             IFirework f = FireworkFactory.CreateNewFirework(_screen.Width, _screen.Height, c, pattern);
             _fireworkEnvironment.AddFireWork(f);
         }
