@@ -23,7 +23,6 @@ namespace Fireworks
             }
         }
         public int Lifespan { get; private set; }
-        private int _counter = 0;
 
         public Particle(float x, float y, Colour colour, int lifespan)
         {
@@ -33,22 +32,30 @@ namespace Fireworks
             Lifespan = lifespan;
             Circle = ShapesFactory.CreateCircle(x, y, 3f, colour);
         }
-
+        
+        //Apply constant downward gravity for each frame positive y for down the screen
         public void ApplyGravity()
         {
             Acceleration = new Vector(0, _gravity);
         }
 
+        //Apply velocity to add an initial impulse
         public void ApplyVelocity(Vector velocity)
         {
             Velocity += velocity;
         }
 
+        /*
+         * Applies gravity
+         * intergrates acceleration to velocity
+         * velocity changes the position of the particle
+         * decrements lifespan
+         * create new circle to render
+         */
         public void Update()
         {
-            _counter++;
             ApplyGravity();
-            Velocity += Acceleration * _counter;
+            Velocity += Acceleration;
             Position += Velocity;
             Lifespan -= 1;
             Circle = ShapesFactory.CreateCircle(Position.X, Position.Y, 3f, Colour);

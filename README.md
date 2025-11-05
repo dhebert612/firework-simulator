@@ -13,9 +13,7 @@
 - `dotnet run --project FireworksSimulator -c Release`
 
 ## Controls
-- **Left click** -> spawn a particle at the cursor
-- **Right click** -> spawns static rectangles
-- **Middle click** -> deletes rectangles
+- **space bar click** -> spawn a firework
 
 ## Tests (optional)
 - `dotnet test -c Release`

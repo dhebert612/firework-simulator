@@ -82,13 +82,13 @@ namespace Fireworks.Tests
 
             // Frame 1: v=(0,0)+(0,0.2*1)=(0,0.2), pos=(0,0.2)
             p.Update();
-            // Frame 2: v=(0,0.2)+(0,0.2*2)=(0,0.6), pos=(0,0.2)+(0,0.6)=(0,0.8)
+            // Frame 2: v=(0,0.2)+(0,0.2*2)=(0,0.4), pos=(0,0.2)+(0,0.4)=(0,0.6)
             p.Update();
 
             Assert.AreEqual(0f, p.Velocity.X, EPS);
-            Assert.AreEqual(0.6f, p.Velocity.Y, EPS);
+            Assert.AreEqual(0.4f, p.Velocity.Y, EPS);
             Assert.AreEqual(0f, p.Position.X, EPS);
-            Assert.AreEqual(0.8f, p.Position.Y, EPS);
+            Assert.AreEqual(0.6f, p.Position.Y, EPS);
             Assert.AreEqual(3, p.Lifespan);
         }
 
