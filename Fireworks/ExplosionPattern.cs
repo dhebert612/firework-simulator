@@ -17,8 +17,8 @@ namespace Fireworks
         public Vector ExplosionVelocity { 
             get{
                 //range [-10, 10]
-                float vx = (float)(_random.NextDouble() * 20.0 - 10.0);
-                float vy = (float)(_random.NextDouble() * 20.0 - 10.0);
+                float vx = (float)(_random.NextDouble() * (7 + 10) - 10);
+                float vy = (float)(_random.NextDouble() * (7 + 10) - 10);
                 return new Vector(vx, vy);
             } 
         }
@@ -29,7 +29,7 @@ namespace Fireworks
         public ExplosionPattern(Vector launchVelocity)
         {
             NumberOfParticles = _random.Next(60, 101);
-            ExplosionLifeSpan = _random.Next(20, 40);
+            ExplosionLifeSpan = _random.Next(35, 45);
             LaunchVelocity = new Vector(0f, launchVelocity.Y);
         } 
     }

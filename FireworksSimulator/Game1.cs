@@ -23,6 +23,10 @@ public class Game1 : Game
     private Texture2D _fadeTexture;
     private Random _random = new Random();
 
+    private float RandRange(float min, float max)
+    {
+        return (float)(_random.NextDouble() * (max - min) + min);
+    }
     public Game1()
     {
         _graphics = new GraphicsDeviceManager(this);
@@ -71,27 +75,39 @@ public class Game1 : Game
     {
         if (_keyboard.IsKeyClicked(Keys.R))
         {
+            // random colour
             int r = _random.Next(0, 256);
             int g = _random.Next(0, 256);
             int b = _random.Next(0, 256);
             Colour c = new Colour(r, g, b);
-            float vx = (float)(_random.NextDouble() * (-8 - -15.0)) + -15;
-            float vy = (float)(_random.NextDouble() * (-8 - -15.0)) + -15;
-            IShape circle = ShapesFactory.CreateRectangle(0, 0, 8, 4, c);
-            IExplosionPattern pattern = new ShapesExplosion(circle, new Vector(vx, vy));
+
+            // launch velocity
+            float vx = RandRange(-15f, -8f);
+            float vy = RandRange(-15f, -8f);
+
+            // RECTANGLE centered at (0,0) — width=8, height=4
+            IShape rect = ShapesFactory.CreateRectangle(0f, 0f, 8f, 4f, c);
+
+            IExplosionPattern pattern = new ShapesExplosion(rect, new Vector(vx, vy));
             IFirework f = FireworkFactory.CreateNewFirework(_screen.Width, _screen.Height, c, pattern);
             _fireworkEnvironment.AddFireWork(f);
         }
 
         if (_keyboard.IsKeyClicked(Keys.C))
         {
+            // random colour
             int r = _random.Next(0, 256);
             int g = _random.Next(0, 256);
             int b = _random.Next(0, 256);
             Colour c = new Colour(r, g, b);
-            float vx = (float)(_random.NextDouble() * (-8 - -15.0)) + -15;
-            float vy = (float)(_random.NextDouble() * (-8 - -15.0)) + -15;
-            IShape circle = ShapesFactory.CreateCircle(vx, vy, 6, c);
+
+            // launch velocity
+            float vx = RandRange(-15f, -8f);
+            float vy = RandRange(-15f, -8f);
+
+            // CIRCLE centered at (0,0) — radius=6
+            IShape circle = ShapesFactory.CreateCircle(0f, 0f, 6f, c);
+
             IExplosionPattern pattern = new ShapesExplosion(circle, new Vector(vx, vy));
             IFirework f = FireworkFactory.CreateNewFirework(_screen.Width, _screen.Height, c, pattern);
             _fireworkEnvironment.AddFireWork(f);
@@ -99,12 +115,16 @@ public class Game1 : Game
 
         if (_keyboard.IsKeyClicked(Keys.Space))
         {
+            // random colour
             int r = _random.Next(0, 256);
             int g = _random.Next(0, 256);
             int b = _random.Next(0, 256);
             Colour c = new Colour(r, g, b);
-            float vx = (float)(_random.NextDouble() * (-8 - -15.0)) + -15;
-            float vy = (float)(_random.NextDouble() * (-8 - -15.0)) + -15;
+
+            // launch velocity
+            float vx = RandRange(-15f, -8f);
+            float vy = RandRange(-15f, -8f);
+
             IExplosionPattern pattern = new ExplosionPattern(new Vector(vx, vy));
             IFirework f = FireworkFactory.CreateNewFirework(_screen.Width, _screen.Height, c, pattern);
             _fireworkEnvironment.AddFireWork(f);
