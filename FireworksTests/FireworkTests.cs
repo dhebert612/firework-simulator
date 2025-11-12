@@ -14,6 +14,7 @@ namespace Fireworks.Tests
         public Vector LaunchVelocity { get; set; } = new Vector(0f, -3f);
         public Vector ExplosionVelocity { get; set; } = new Vector(1f, 0f);
         public int NumberOfParticles { get; set; } = 12;
+        public int ExplosionLifeSpan { get; set; } = 5;
     }
     [TestClass()]
     public class FireworkTests

@@ -21,5 +21,7 @@ namespace ShapeLibrary
         /// The color of the shape
         /// </summary>
         Colour Colour { get; }
+
+        Vector Center { get; }
     }
 }
