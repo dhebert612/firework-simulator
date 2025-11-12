@@ -1,12 +1,13 @@
 ﻿using DrawingLibrary.Graphics;
 using DrawingLibrary.Input;
+using Fireworks;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using ShapeLibrary;
-using System.Collections.Generic;
-using Fireworks;
 using System;
+using System.Collections.Generic;
+using System.Threading;
 
 namespace FireworksSimulator;
 
@@ -73,6 +74,58 @@ public class Game1 : Game
      */
     protected override void Update(GameTime gameTime)
     {
+        if (_keyboard.IsKeyClicked(Keys.L))
+        {
+            List<IFirework> fireworks = new List<IFirework>();
+            // random colour
+            int r = _random.Next(0, 256);
+            int g = _random.Next(0, 256);
+            int b = _random.Next(0, 256);
+            Colour c = new Colour(r, g, b);
+
+            // launch velocity
+            float vx = RandRange(-15f, -8f);
+            float vy = RandRange(-15f, -8f);
+
+            IShape parallelogram = ShapesFactory.CreateParallelogram(0f, 0f, 10f, 10f, 4f, c);
+            IExplosionPattern Ppattern = new ShapesExplosion(parallelogram, new Vector(vx, vy));
+
+            IShape rect = ShapesFactory.CreateRectangle(0f, 0f, 8f, 4f, c);
+            IExplosionPattern Rpattern = new ShapesExplosion(rect, new Vector(vx, vy));
+
+            IShape circle = ShapesFactory.CreateCircle(0f, 0f, 6f, c);
+            IExplosionPattern Cpattern = new ShapesExplosion(circle, new Vector(vx, vy));
+
+            IFirework fp = FireworkFactory.CreateNewFirework(_screen.Width, _screen.Height, c, Ppattern);
+            IFirework fr = FireworkFactory.CreateNewFirework(_screen.Width, _screen.Height, c, Rpattern);
+            IFirework fc = FireworkFactory.CreateNewFirework(_screen.Width, _screen.Height, c, Cpattern);
+            fireworks.Add(fp);
+            fireworks.Add(fr);
+            fireworks.Add(fc);
+            foreach (IFirework f in fireworks)
+            {
+                _fireworkEnvironment.AddFireWork(f);
+            }
+        }
+        if (_keyboard.IsKeyClicked(Keys.H))
+        {
+            // random colour
+            int r = _random.Next(0, 256);
+            int g = _random.Next(0, 256);
+            int b = _random.Next(0, 256);
+            Colour c = new Colour(r, g, b);
+
+            // launch velocity
+            float vx = RandRange(-15f, -8f);
+            float vy = RandRange(-15f, -8f);
+
+            IShape parallelogram = ShapesFactory.CreateParallelogram(0f, 0f, 10f, 10f, 4f, c);
+            IExplosionPattern pattern = new ShapesExplosion(parallelogram, new Vector(vx, vy));
+            
+            IFirework f = FireworkFactory.CreateNewFirework(_screen.Width, _screen.Height, c, pattern);
+
+            _fireworkEnvironment.AddFireWork(f);
+        }
         if (_keyboard.IsKeyClicked(Keys.R))
         {
             // random colour
