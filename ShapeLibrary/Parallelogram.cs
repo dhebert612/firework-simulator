@@ -2,8 +2,10 @@
 using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
+[assembly: InternalsVisibleTo("ShapeLibraryTests")]
 
 namespace ShapeLibrary
 {
@@ -13,7 +15,7 @@ namespace ShapeLibrary
         public float Y { get; }
         public float Width { get; }
         public float Height { get; }
-        public float Angle { get; }
+        public float Skew { get; }
         public Colour Colour { get; }
         public Vector Center {  get; }
         public List<Vector> Vertices {
@@ -25,8 +27,8 @@ namespace ShapeLibrary
                     {
                         new Vector(X, Y),
                         new Vector(X + Width, Y),
-                        new Vector(X + Width + Angle, Y + Height),
-                        new Vector(X + Angle, Y + Height)
+                        new Vector(X + Width + Skew, Y + Height),
+                        new Vector(X + Skew, Y + Height)
                     };
                 }
                 return _vertices;
@@ -50,8 +52,9 @@ namespace ShapeLibrary
             Width = width;
             Height = height;
             Colour = colour;
-            Angle = (float)(Width * Math.Tan(angle)) / 1;
-            Center = new Vector((x + x + Width + Angle)/2,(Y + Y + Height)/2);
+            float angleRad = angle * (float)(Math.PI / 180.0);
+            Skew = (float)(Height * Math.Tan(angleRad)) / 1;
+            Center = new Vector((x + x + Width + Skew)/2,(Y + Y + Height)/2);
         }
     }
 }
