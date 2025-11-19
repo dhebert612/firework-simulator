@@ -25,6 +25,7 @@ public class Game1 : Game
     private Random _random = new Random();
     private ICannon _cannon;
     private bool _cannonMode = false;
+    private Vector _aimDirection = new Vector(0f, -1f);
 
     private float RandRange(float min, float max)
     {
@@ -84,6 +85,30 @@ public class Game1 : Game
         if (shiftDown && _keyboard.IsKeyClicked(Keys.C))
         {
             _cannonMode = !_cannonMode;
+        }
+
+        if (_cannonMode && _cannon != null)
+        {
+            var (cx, cy) = GetCannonLaunchPosition();
+
+            var mouseState = Mouse.GetState();
+            float mx = mouseState.X;
+            float my = mouseState.Y;
+
+            float dx = mx - cx;
+            float dy = my - cy;
+
+            float len = (float)Math.Sqrt(dx * dx + dy * dy);
+            if (len > 0.001f)
+            {
+                float dirX = dx / len;
+                float dirY = dy / len;
+
+                _aimDirection = new Vector(dirX, dirY);
+
+                float angleRad = (float)Math.Atan2(dy, dx);
+                _cannon.Angle = angleRad;
+            }
         }
 
         if (_keyboard.IsKeyClicked(Keys.L))

@@ -18,5 +18,7 @@ namespace ShapeLibrary
         /// The height of the cannon
         /// </summary>
         public float Height { get; }
+
+        float Angle { get; set; }
     }
 }
