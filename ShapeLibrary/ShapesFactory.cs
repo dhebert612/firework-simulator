@@ -26,5 +26,13 @@ namespace ShapeLibrary
         {
             return new Parallelogram(x, y, angle, width, height, colour);
         }
+        static public IOval CreateOval(float x, float y, float width, float height, Colour colour)
+        {
+            return new Oval(x, y, width, height, colour);
+        }
+        static public ICannon CreateCannon(float x, float y, float width, float height, Colour colour)
+        {
+            return new Cannon(x, y, width, height, colour);
+        }
     }
 }

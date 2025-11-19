@@ -219,6 +219,9 @@ public class Game1 : Game
             foreach (var p in firework.Particles)
                 _renderer.DrawShape(p.Circle, 2);
         }
+        ICannon cannon = ShapesFactory.CreateCannon(200, 400, 20, 10, RandomColour());
+        IOval oval = ShapesFactory.CreateOval(100, 100, 20, 10, RandomColour());
+        _renderer.DrawShape(cannon, 2);
         _renderer.End();
         _screen.UnSet();
         _screen.Present(_spritesRenderer, textureFiltering: true);
