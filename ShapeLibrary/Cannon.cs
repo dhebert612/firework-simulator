@@ -53,9 +53,15 @@ namespace ShapeLibrary
 
         public Cannon(float x, float y, float width, float height, Colour colour)
         {
+            if (width <= 0 || height <= 0)
+            {
+                throw new ArgumentException("Width and Height must be positive.");
+            }
             Colour = colour;
             Width = width;
             Height = height;
+            X = x; 
+            Y = y;
            
             _base = ShapesFactory.CreateRectangle(x, y, Width, Height, Colour);
 
@@ -71,7 +77,7 @@ namespace ShapeLibrary
             float ovalWidth = _barrel.Width;
             float ovalHeight = _barrel.Height * 0.40f;
 
-            _oval = ShapesFactory.CreateOval(ovalX, ovalY - (ovalHeight / 2), ovalWidth, ovalHeight, Colour);
+            _oval = ShapesFactory.CreateOval(ovalX, ovalY, ovalWidth, ovalHeight, Colour);
 
             _baseVertices = _base.Vertices;
             _barrelVertices = _barrel.Vertices;
