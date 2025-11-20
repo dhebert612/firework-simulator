@@ -170,6 +170,20 @@ public class Game1 : Game
         int y = (int)_cannon.Y;
         return (x, y);
     }
+
+    private Vector GetCannonVelocity(float minSpeed, float maxSpeed)
+    {
+        // Direction the cannon is actually aiming (toward mouse)
+        float dirAngle = _cannon.Angle - MathF.PI / 2f;
+
+        float speed = RandRange(minSpeed, maxSpeed);
+
+        float vx = (float)Math.Cos(dirAngle) * speed;
+        float vy = (float)Math.Sin(dirAngle) * speed;
+
+        return new Vector(vx, vy);
+    }
+
     private void SpawnBigShowPattern()
     {
         var fireworks = new List<IFirework>();
@@ -305,15 +319,31 @@ public class Game1 : Game
     private void SpawnCircleFirework()
     {
         Colour c = RandomColour();
-        float vx = RandRange(-15f, -8f);
-        float vy = RandRange(-15f, -8f);
+
+        float vx, vy;
+        int lifespan;
+
+        if (_cannonMode && _cannon != null)
+        {
+            Vector vel = GetCannonVelocity(10f, 18f);
+            vx = vel.X;
+            vy = vel.Y;
+
+            lifespan = _random.Next(30, 60);
+        }
+        else
+        {
+            vx = RandRange(0,0);
+            vy = RandRange(-15f, -8f);
+            lifespan = 40;
+        }
 
         IShape circle = ShapesFactory.CreateCircle(0f, 0f, 6f, c);
         IExplosionPattern pattern = new ShapesExplosion(circle, new Vector(vx, vy));
+
         IFirework f;
-        if (_cannonMode)
+        if (_cannonMode && _cannon != null)
         {
-            int lifespan = _random.Next(30, 60);
             var (lx, ly) = GetCannonLaunchPosition();
             f = FireworkFactory.CreateNewFirework(_screen.Width, _screen.Height, lx, ly, c, lifespan, pattern);
 
@@ -329,7 +359,7 @@ public class Game1 : Game
     private void SpawnDefaultFirework()
     {
         Colour c = RandomColour();
-        float vx = RandRange(-15f, -8f);
+        float vx = RandRange(0, 0);
         float vy = RandRange(-15f, -8f);
 
         IExplosionPattern pattern = new ExplosionPattern(new Vector(vx, vy));
