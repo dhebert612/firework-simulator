@@ -9,17 +9,31 @@ namespace ShapeLibrary
     internal class Cannon : ICannon
     {
         private List<Vector>? _vertices;
-        private IRectangle _base;
-        private IRectangle _barrel;
-        private IOval _oval;
-        private List<Vector> _baseVertices;
-        private List<Vector> _barrelVertices;
-        private List<Vector> _ovalVertices;
-        public float X {  get; }
+        private readonly IRectangle _base;
+        private readonly IRectangle _barrel;
+        private readonly IOval _oval;
+        private readonly List<Vector> _baseVertices;
+        private readonly List<Vector> _barrelVertices;
+        private readonly List<Vector> _ovalVertices;
 
+        private float _angle;
+        public float Angle
+        {
+            get => _angle;
+            set
+            {
+                if (Math.Abs(_angle - value) > float.Epsilon)
+                {
+                    _angle = value;
+                    _vertices = null;
+                }
+            }
+        }
+
+        public float X { get; }
         public float Y { get; }
 
-        public float Width {  get; }
+        public float Width { get; }
 
         public float Height { get; }
 
@@ -29,26 +43,36 @@ namespace ShapeLibrary
             {
                 if (_vertices == null)
                 {
-                    _vertices = new List<Vector>(0);
-                    _vertices.AddRange(_baseVertices);
-                    _vertices.Add(_baseVertices[0]);
-                    _vertices.Add(_barrelVertices[3]);
-                    _vertices.Add(_barrelVertices[0]);
-                    _vertices.Add(_barrelVertices[1]);
-                    _vertices.Add(_barrelVertices[2]);
-                    _vertices.Add(_barrelVertices[3]);
-                    _vertices.Add(_barrelVertices[0]);
-                    _vertices.AddRange(_ovalVertices);
-                    _vertices.Add(_barrelVertices[0]); 
-                    _vertices.Add(_barrelVertices[3]);
+                    _vertices = new List<Vector>();
 
+
+                    foreach (var v in _baseVertices)
+                    {
+                        _vertices.Add(Rotate(v));
+                    }
+
+                    _vertices.Add(Rotate(_baseVertices[0]));
+
+                    _vertices.Add(Rotate(_barrelVertices[3]));
+                    _vertices.Add(Rotate(_barrelVertices[0]));
+                    _vertices.Add(Rotate(_barrelVertices[1]));
+                    _vertices.Add(Rotate(_barrelVertices[2]));
+                    _vertices.Add(Rotate(_barrelVertices[3]));
+                    _vertices.Add(Rotate(_barrelVertices[0]));
+
+                    foreach (var v in _ovalVertices)
+                    {
+                        _vertices.Add(Rotate(v));
+                    }
+
+                    _vertices.Add(Rotate(_barrelVertices[0]));
+                    _vertices.Add(Rotate(_barrelVertices[3]));
                 }
+
                 return _vertices;
             }
         }
-
         public Colour Colour { get; }
-
         public Vector Center { get; }
 
         public Cannon(float x, float y, float width, float height, Colour colour)
@@ -60,9 +84,10 @@ namespace ShapeLibrary
             Colour = colour;
             Width = width;
             Height = height;
-            X = x; 
+            X = x;
             Y = y;
-           
+            Angle = 0f;
+
             _base = ShapesFactory.CreateRectangle(x, y, Width, Height, Colour);
 
             float barrelWidth = _base.Height * 1.2f;
@@ -82,6 +107,21 @@ namespace ShapeLibrary
             _baseVertices = _base.Vertices;
             _barrelVertices = _barrel.Vertices;
             _ovalVertices = _oval.Vertices;
+
+            Center = new Vector(X + Width / 2, Y);
+        }
+        private Vector Rotate(Vector v)
+        {
+            float cos = (float)Math.Cos(Angle);
+            float sin = (float)Math.Sin(Angle);
+
+            float tx = v.X - Center.X;
+            float ty = v.Y - Center.Y;
+
+            float rx = tx * cos - ty * sin;
+            float ry = tx * sin + ty * cos;
+
+            return new Vector(Center.X + rx, Center.Y + ry);
         }
     }
 }

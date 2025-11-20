@@ -89,25 +89,26 @@ public class Game1 : Game
 
         if (_cannonMode && _cannon != null)
         {
-            var (cx, cy) = GetCannonLaunchPosition();
+            Vector2? mousePos = _mouse.GetScreenPosition(_screen);
 
-            var mouseState = Mouse.GetState();
-            float mx = mouseState.X;
-            float my = mouseState.Y;
-
-            float dx = mx - cx;
-            float dy = my - cy;
-
-            float len = (float)Math.Sqrt(dx * dx + dy * dy);
-            if (len > 0.001f)
+            if (mousePos.HasValue)
             {
-                float dirX = dx / len;
-                float dirY = dy / len;
+                var (cx, cy) = GetCannonLaunchPosition();
+                float mx = mousePos.Value.X;
+                float my = mousePos.Value.Y;
 
-                _aimDirection = new Vector(dirX, dirY);
+                float dx = mx - cx;
+                float dy = my - cy;
 
-                float angleRad = (float)Math.Atan2(dy, dx);
-                _cannon.Angle = angleRad;
+                //Only update amgle if the mouse isn't directly above cannon
+                if (Math.Abs(dx) > 0.001f || Math.Abs(dy) > 0.001f)
+                {
+                    //Returns the angle of a vector in radians
+                    float angleToMouse = (float)Math.Atan2(dy, dx);
+
+                    //Rotate angle 90 to match my barrel direction
+                    _cannon.Angle = angleToMouse + MathF.PI / 2f;
+                }
             }
         }
 
