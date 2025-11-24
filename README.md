@@ -13,7 +13,18 @@
 - `dotnet run --project FireworksSimulator -c Release`
 
 ## Controls
-- **space bar click** -> spawn a firework
+
+### Fireworks
+- **space bar click** -> Launch a default firework
+- **C click** -> Spawn a circle-pattern firework
+- **R click** -> Spawn a rectangle-pattern firework
+- **H click** -> Spawn a parallelogram-pattern firework
+- **L click** -> Launch a full multi-firework “big show” sequence
+
+### Cannon Mode
+- **Shift + C** -> Toggle Cannon Mode ON/OFF
+- **Mouse Movement** -> Aim the cannon (rotates towards cursor)
+- All firework spawn keys (Space, C, R, H) now launch from the cannon in the aimed direction, except for L (big show)
 
 ## Tests (optional)
 - `dotnet test -c Release`

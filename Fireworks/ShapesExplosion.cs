@@ -30,7 +30,7 @@ namespace Fireworks
         public ShapesExplosion(IShape shape, Vector launchVelocity)
         {
             ExplosionLifeSpan = _random.Next(35, 45);
-            LaunchVelocity = new Vector(0f, launchVelocity.Y);
+            LaunchVelocity = launchVelocity;
             _counter = -1;
             _explosionVectors = new List<Vector>();
             _shape = shape;

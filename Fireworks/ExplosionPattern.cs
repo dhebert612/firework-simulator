@@ -30,7 +30,7 @@ namespace Fireworks
         {
             NumberOfParticles = _random.Next(60, 101);
             ExplosionLifeSpan = _random.Next(35, 45);
-            LaunchVelocity = new Vector(0f, launchVelocity.Y);
+            LaunchVelocity = launchVelocity;
         } 
     }
 }
