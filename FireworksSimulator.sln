@@ -15,6 +15,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ShapeLibraryTests", "ShapeL
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FireworksTests", "FireworksTests\FireworksTests.csproj", "{631CAFAF-A806-44CA-820C-D56F7F55E486}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FireworksSimulationBenchmarking", "FireworksSimulationBenchmarking\FireworksSimulationBenchmarking.csproj", "{AC45748D-3A7C-4683-8B63-F0086057B847}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -97,6 +99,18 @@ Global
 		{631CAFAF-A806-44CA-820C-D56F7F55E486}.Release|x64.Build.0 = Release|Any CPU
 		{631CAFAF-A806-44CA-820C-D56F7F55E486}.Release|x86.ActiveCfg = Release|Any CPU
 		{631CAFAF-A806-44CA-820C-D56F7F55E486}.Release|x86.Build.0 = Release|Any CPU
+		{AC45748D-3A7C-4683-8B63-F0086057B847}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AC45748D-3A7C-4683-8B63-F0086057B847}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AC45748D-3A7C-4683-8B63-F0086057B847}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{AC45748D-3A7C-4683-8B63-F0086057B847}.Debug|x64.Build.0 = Debug|Any CPU
+		{AC45748D-3A7C-4683-8B63-F0086057B847}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{AC45748D-3A7C-4683-8B63-F0086057B847}.Debug|x86.Build.0 = Debug|Any CPU
+		{AC45748D-3A7C-4683-8B63-F0086057B847}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AC45748D-3A7C-4683-8B63-F0086057B847}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AC45748D-3A7C-4683-8B63-F0086057B847}.Release|x64.ActiveCfg = Release|Any CPU
+		{AC45748D-3A7C-4683-8B63-F0086057B847}.Release|x64.Build.0 = Release|Any CPU
+		{AC45748D-3A7C-4683-8B63-F0086057B847}.Release|x86.ActiveCfg = Release|Any CPU
+		{AC45748D-3A7C-4683-8B63-F0086057B847}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
