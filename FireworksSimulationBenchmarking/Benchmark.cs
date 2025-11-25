@@ -1,12 +1,6 @@
 ﻿using Fireworks;
 using ShapeLibrary;
-using System;
-using System.Collections.Generic;
 using System.Diagnostics;
-using System.Linq;
-using System.Numerics;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace FireworksSimulationBenchmarking
 {
@@ -14,48 +8,47 @@ namespace FireworksSimulationBenchmarking
     {
         public static void Main()
         {
-            FireworkEnvironment env1 = new FireworkEnvironment();
-            Stopwatch watch = new Stopwatch();
-            bool alldone = false;
-            watch.Start();
-            for (int i = 0; i < 100; i++)
-            { 
-                IExplosionPattern pattern = new ExplosionPattern(new ShapeLibrary.Vector(1, 1));
-                IFirework f = FireworkFactory.CreateNewFirework(800, 600, new Colour(0,0,0), pattern);
-                env1.AddFireWork(f);
-            }
-            while (!alldone)
-            {
-                env1.Update();
-                if (env1.AllDone())
-                {
-                    alldone = true;
-                    watch.Stop();
-                }
-            }
-           
-            Console.WriteLine("100 fireworks take " + watch.ElapsedMilliseconds + "ms");
+            RunBenchmarkWithAverage(100, 100);
             Console.ReadKey();
-            FireworkEnvironment env = new FireworkEnvironment();
-            watch.Restart();
-            for (int i = 0; i < 1000; i++)
-            {
-                IExplosionPattern pattern = new ExplosionPattern(new ShapeLibrary.Vector(1, 1));
-                IFirework f = FireworkFactory.CreateNewFirework(800, 600, new Colour(0, 0, 0), pattern);
-                env.AddFireWork(f);
-            }
-            while (!alldone)
-            {
-                env.Update();
-                if (env.AllDone())
-                {
-                    alldone = true;
-                    watch.Stop();
-                }
-            }
 
-            Console.WriteLine("1000 fireworks take " + watch.ElapsedMilliseconds + "ms");
+            RunBenchmarkWithAverage(1000, 100);
+            Console.ReadKey();
 
+            RunBenchmarkWithAverage(10000, 100);
+            Console.ReadKey();
+
+            RunBenchmarkWithAverage(100000, 100);
+            Console.ReadKey();
         }
+
+        private static void RunBenchmarkWithAverage(int count, int runs)
+        {
+            long totalMs = 0;
+
+            for (int r = 0; r < runs; r++)
+            {
+                var env = new FireworkEnvironment();
+                var watch = Stopwatch.StartNew();
+
+                for (int i = 0; i < count; i++)
+                {
+                    IExplosionPattern pattern = new ExplosionPattern(new ShapeLibrary.Vector(1, 1));
+                    IFirework f = FireworkFactory.CreateNewFirework(800, 600, new Colour(0, 0, 0), pattern);
+                    env.AddFireWork(f);
+                }
+
+                while (!env.AllDone())
+                {
+                    env.Update();
+                }
+
+                watch.Stop();
+                totalMs += watch.ElapsedMilliseconds;
+            }
+
+            Console.WriteLine(
+                $"{count} fireworks average over {runs} runs: {totalMs / runs} ms");
+        }
+
     }
 }
