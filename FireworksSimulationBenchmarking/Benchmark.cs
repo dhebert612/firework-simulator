@@ -14,10 +14,10 @@ namespace FireworksSimulationBenchmarking
             RunBenchmarkWithAverage(1000, 100);
             Console.ReadKey();
 
-            RunBenchmarkWithAverage(10000, 100);
+            RunBenchmarkWithAverage(5000, 100);
             Console.ReadKey();
 
-            RunBenchmarkWithAverage(100000, 100);
+            RunBenchmarkWithAverage(10000, 100);
             Console.ReadKey();
         }
 
