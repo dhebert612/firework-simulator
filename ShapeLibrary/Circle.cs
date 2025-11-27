@@ -14,7 +14,7 @@ namespace ShapeLibrary
         private const float _pointsOnCircle = 50;
         public float Radius { get; }
         public Colour Colour { get; }
-        public Vector Center { get; }
+        public Vector Center { get; set; }
         private List<Vector>? _vertices;
         /*
          * Construct 'circle' by calculate each point of the 'circle'

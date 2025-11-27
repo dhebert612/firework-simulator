@@ -9,6 +9,6 @@
         /// <summary>
         /// The location of the center of the circle
         /// </summary>
-        Vector Center { get; }
+        Vector Center { get; set; }
     }
 }
