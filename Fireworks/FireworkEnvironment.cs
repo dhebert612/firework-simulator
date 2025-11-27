@@ -24,6 +24,24 @@ namespace Fireworks
             Clear();
         }
 
+        public bool AllDone()
+        {
+            int count = 0;
+            int total = Fireworks.Count;
+            foreach(IFirework firework in Fireworks)
+            {
+                if(firework.Particles.Count == 0 && firework.Exploded)
+                {
+                    count++;
+                }
+            }
+            if(count == total)
+            {
+                return true;
+            }
+            return false;
+        }
+
         public void Update()
         {
             foreach (IFirework firework in Fireworks) { firework.Update(); }
@@ -31,7 +49,7 @@ namespace Fireworks
 
         public void Clear()
         {
-            if (Fireworks.Count > 50)
+            if (Fireworks.Count > 100000000)
             {
                 Fireworks.Clear();
             }
