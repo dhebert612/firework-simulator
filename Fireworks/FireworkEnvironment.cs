@@ -44,7 +44,10 @@ namespace Fireworks
 
         public void Update()
         {
-            foreach (IFirework firework in Fireworks) { firework.Update(); }
+            Parallel.ForEach(Fireworks, firework =>
+            {
+                firework.Update();
+            });
         }
 
         public void Clear()
