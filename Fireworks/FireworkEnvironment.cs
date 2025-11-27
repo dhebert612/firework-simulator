@@ -26,20 +26,12 @@ namespace Fireworks
 
         public bool AllDone()
         {
-            int count = 0;
-            int total = Fireworks.Count;
-            foreach(IFirework firework in Fireworks)
+            foreach (IFirework firework in Fireworks)
             {
-                if(firework.Particles.Count == 0 && firework.Exploded)
-                {
-                    count++;
-                }
+                if (!firework.Exploded || firework.Particles.Count != 0)
+                    return false;
             }
-            if(count == total)
-            {
-                return true;
-            }
-            return false;
+            return true;
         }
 
         public void Update()
