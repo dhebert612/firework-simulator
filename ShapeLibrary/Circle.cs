@@ -11,7 +11,7 @@ namespace ShapeLibrary
 {
     internal class Circle : ICircle
     {
-        private const float _pointsOnCircle = 50;
+        private const float _pointsOnCircle = 12;
         public float Radius { get; }
         public Colour Colour { get; }
         public Vector Center { get; set; }
