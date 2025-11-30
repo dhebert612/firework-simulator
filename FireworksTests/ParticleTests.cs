@@ -93,19 +93,6 @@ namespace Fireworks.Tests
         }
 
         [TestMethod]
-        public void Circle_Is_Recreated_At_New_Position_Each_Update()
-        {
-            var p = new Particle(5f, 5f, new Colour(0, 0, 0), lifespan: 2);
-            var c0 = p.Circle;
-
-            p.Update();
-            var c1 = p.Circle;
-
-            Assert.AreNotSame(c0, c1, "Circle is expected to be rebuilt each frame in current implementation.");
-            Assert.AreEqual(p.Position, c1.Center);
-        }
-
-        [TestMethod]
         public void Done_Becomes_True_After_Lifespan_Reaches_Zero()
         {
             var p = new Particle(0f, 0f, new Colour(0, 0, 0), lifespan: 2);

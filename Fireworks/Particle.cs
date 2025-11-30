@@ -58,7 +58,7 @@ namespace Fireworks
             Velocity += Acceleration;
             Position += Velocity;
             Lifespan -= 1;
-            Circle.Center = new Vector(Position.X, Position.Y);
+            Circle.Center = Position;
         }
 
        }
