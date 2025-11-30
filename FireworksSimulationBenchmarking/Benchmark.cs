@@ -16,9 +16,6 @@ namespace FireworksSimulationBenchmarking
 
             RunBenchmarkWithAverage(5000, 100);
             Console.ReadKey();
-
-            RunBenchmarkWithAverage(10000, 100);
-            Console.ReadKey();
         }
 
         private static void RunBenchmarkWithAverage(int count, int runs)
