@@ -36,10 +36,15 @@ namespace Fireworks
 
         public void Update()
         {
-            Parallel.ForEach(Fireworks, firework =>
+            if (Fireworks.Count < 8)
             {
-                firework.Update();
-            });
+                for (int i = 0; i < Fireworks.Count; i++)
+                    Fireworks[i].Update();
+            }
+            else
+            {
+                Parallel.For(0, Fireworks.Count, i => Fireworks[i].Update());
+            }
         }
 
         public void Clear()
