@@ -24,7 +24,7 @@ namespace Fireworks
         public Vector LaunchVelocity { get; }
         public int ExplosionLifeSpan { get; }
         private IShape _shape;
-        private List<Vector> _explosionVectors;
+        private readonly Vector[] _explosionVectors;
         private int _counter;
 
         public ShapesExplosion(IShape shape, Vector launchVelocity)
@@ -32,19 +32,19 @@ namespace Fireworks
             ExplosionLifeSpan = _random.Next(35, 45);
             LaunchVelocity = launchVelocity;
             _counter = -1;
-            _explosionVectors = new List<Vector>();
             _shape = shape;
             NumberOfParticles = _shape.Vertices.Count;
+            _explosionVectors = new Vector[NumberOfParticles];
 
             float minSpeed = 3.5f;
             float maxSpeed = 3.75f;
             float jitter = 0.3f;
-            foreach (var v in shape.Vertices)
+            for(int i = 0; i < NumberOfParticles; i++)
             {
                 Vector dir;
                 try
                 {
-                    dir = Vector.Normalize(v - shape.Center);
+                    dir = Vector.Normalize(shape.Vertices[i] - shape.Center);
                 }
                 catch (Exception ex)
                 {
@@ -58,7 +58,7 @@ namespace Fireworks
                     ((float)_random.NextDouble() * 2f - 1f) * jitter
                 );
 
-                _explosionVectors.Add(dir * mag + j);
+                _explosionVectors[i] = new Vector(dir * mag + j);
             }
         }
     }
