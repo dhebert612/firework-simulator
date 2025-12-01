@@ -29,3 +29,15 @@ I can improve my program by making my FireworkEnvironment run the foreach loop o
 since they don't depend on each other its okay for them to finish and start in a random order.
 Same idea for Fireworks.cs in the update method we can expirment with parallel loops for each particle, it might be worse to add parallel loops as the 
 amount of particles might be to small to see the difference and just create extra overhead that will just add time to our program.
+
+# Improvments
+
+| Number of Fireworks | Debug Time (ms) | Release Time (ms) |
+| ------------------- | --------------- | ----------------- |
+| 100                 | 12              | 8                 |
+| 1000                | 192             | 166               |
+| 5000                | 2385            | 2262              |
+| 10000               | 6033            | 5327              |
+
+![debug mode](./Screenshots/afterDebug.png)
+![release mode](./Screenshots/afterRelease.png)
