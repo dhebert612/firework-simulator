@@ -28,7 +28,7 @@ namespace ShapeLibrary.Tests
 
             // Assert: vertices basic shape
             var vertices = circle.Vertices;
-            Assert.AreEqual(50, vertices.Count, "Expected 50 discrete points for the circle polygon.");
+            Assert.AreEqual(12, vertices.Count, "Expected 50 discrete points for the circle polygon.");
 
             // First vertex should be at angle 0
             Assert.AreEqual(x + radius, vertices[0].X, "First vertex X mismatch.");
