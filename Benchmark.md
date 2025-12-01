@@ -41,3 +41,7 @@ amount of particles might be to small to see the difference and just create extr
 
 ![debug mode](./Screenshots/afterDebug.png)
 ![release mode](./Screenshots/afterRelease.png)
+
+The results after doing performance fixes are significantly better than the original. We can see that in debug mode the time was reduced by almost half.
+I decided to make the update function in FireworkEnvironment run in parallel if they reached more then 8 fireworks. I also decided to reduce the amount of vertices a circle would have so that there would be less caluclations,
+While testing my game I coulnd't see a difference between 50 vertices vs 12 vertices.
